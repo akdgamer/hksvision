@@ -257,7 +257,6 @@ nav a:hover::after {
 }
 
 .feature-card {
-    composes: modern-card;
     text-align: left;
     padding: 2.5rem;
     display: flex;
@@ -268,7 +267,7 @@ nav a:hover::after {
 .feature-card i {
     font-size: 2.5rem;
     background: var(--gradient);
-    -webkit-background-clip: text;
+    background-clip: text;
     color: transparent;
     margin-bottom: 1rem;
 }
@@ -293,7 +292,6 @@ nav a:hover::after {
 }
 
 .spec-item {
-    composes: modern-card;
     text-align: center;
     padding: 2.5rem;
 }
