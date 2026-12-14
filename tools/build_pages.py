@@ -52,12 +52,11 @@ ORG = {
     "image": SITE + "images/hks-vision-logo.png",
     "slogan": "The Third Eye",
     "description": ("HKS Vision designs LED color analyzers and industrial machine vision cameras, "
-                    "including 12 MP and 20 MP cameras and a 1,600 fps high-speed camera. Made in Italy."),
+                    "including 12 MP and 20 MP cameras and a 1,600 fps high-speed camera. Designed and engineered in Italy."),
     "email": "info@hksvision.com",
     "address": {"@type": "PostalAddress", "addressCountry": "IT"},
     "contactPoint": [
         {"@type": "ContactPoint", "contactType": "sales", "email": "info@hksvision.com"},
-        {"@type": "ContactPoint", "contactType": "technical support", "email": "support@hksvision.com"},
     ],
     "knowsAbout": ["Machine vision", "Industrial cameras", "High-speed cameras",
                    "LED color measurement", "Colorimetry", "Spectral analysis"],
@@ -169,7 +168,6 @@ FOOTER = f'''    <footer class="footer">
             <div>
                 <div class="footer-col-title">Contact</div>
                 <a class="footer-link" href="mailto:info@hksvision.com">info@hksvision.com</a>
-                <a class="footer-link" href="mailto:support@hksvision.com">support@hksvision.com</a>
                 <span class="footer-link small">Italy, EU</span>
             </div>
         </div>
@@ -514,7 +512,7 @@ steps_html = "\n".join(f'''                <li class="tech-step">
                 </li>''' for i, (n, t, d) in enumerate(STEPS))
 PERF = [("Spectral Range", "380–780 nm", "±0.5 nm repeatability"), ("Color Accuracy", "±0.1 ΔE*", "CIE 1931 / 1976"),
         ("Response Time", "&lt; 1 s", "Real-time capable"), ("Temperature", "15°C – 35°C", "Compensated"),
-        ("Calibration", "NIST Traceable", "Factory cert. included"), ("Software", "Windows 10/11", "SDK available")]
+        ("Interface", "USB", "Real-time output"), ("Software", "Windows 10/11", "SDK available")]
 perf_html = "\n".join(f'''                    <div class="perf-cell">
                         <div class="spec-key">{k}</div>
                         <div class="perf-value">{v}</div>
@@ -570,7 +568,7 @@ def value_cards(items):
 
 
 about = head("About HKS Vision | Italian Machine Vision & Color Measurement",
-             "HKS Vision is an Italian maker of industrial machine vision cameras, high-speed cameras and LED color analyzers: precision instruments, designed and built in Italy.",
+             "HKS Vision is an Italian maker of industrial machine vision cameras, high-speed cameras and LED color analyzers: precision instruments, designed and engineered in Italy.",
              "HKS Vision, about, Italian engineering, color measurement company, machine vision, Made in Italy",
              "about.html", ld=jsonld({"@type": "AboutPage", "url": page_url("about.html"), "name": "About HKS Vision", "about": {"@id": ORG_ID}},
                                      breadcrumb(("Home", ""), ("About", "about.html")))) + nav("About") + f'''
@@ -592,7 +590,7 @@ about = head("About HKS Vision | Italian Machine Vision & Color Measurement",
 
                 <div class="about-text">
                     <p><strong>HKS Vision</strong> was founded with a single mission: to give industry the precision of a third eye. We build instruments that see what human vision cannot — the exact spectral composition of light, the precise coordinates of color, the infinitesimal differences that define quality.</p>
-                    <p>Our products are designed and manufactured in Italy, drawing on a deep tradition of optical craftsmanship and engineering excellence. Each instrument combines <strong>traditional precision machining</strong> with modern photonics and embedded systems engineering.</p>
+                    <p>Our products are designed and engineered in Italy, drawing on a deep tradition of optical craftsmanship and engineering excellence. Each instrument combines <strong>traditional precision machining</strong> with modern photonics and embedded systems engineering.</p>
                     <p>From LED luminaire factories to automotive paint lines, from pharmaceutical QC labs to broadcast studios — HKS Vision instruments work where color accuracy is not optional. They work where <strong>precision is the product</strong>.</p>
                     <p>We are committed to giving our customers not just instruments, but complete measurement solutions: hardware, software, calibration, and support — all from a single, accountable partner.</p>
                 </div>
@@ -601,7 +599,7 @@ about = head("About HKS Vision | Italian Machine Vision & Color Measurement",
             <div class="values-grid">
 {value_cards([
     (ICON_PRECISION, "Precision First", "Every component, every algorithm, every calibration is optimized for accuracy above all else."),
-    (ICON_EYE, "Italian Craft", "Designed and built in Italy. Our heritage of precision manufacturing is embedded in our DNA."),
+    (ICON_EYE, "Italian Craft", "Designed and engineered in Italy. A heritage of Italian precision engineering is embedded in our DNA."),
     (ICON_SPECTRUM, "Full Spectrum", "From hardware to software to support, we provide complete measurement solutions."),
 ])}
             </div>
@@ -629,12 +627,8 @@ contact = head("Contact HKS Vision | Request Datasheets & Pricing",
             <div class="contact-layout">
                 <div class="contact-info">
                     <div>
-                        <div class="contact-item-label">Product Enquiries</div>
+                        <div class="contact-item-label">Enquiries &amp; Support</div>
                         <div class="contact-item-value"><a href="mailto:info@hksvision.com">info@hksvision.com</a></div>
-                    </div>
-                    <div>
-                        <div class="contact-item-label">Technical Support</div>
-                        <div class="contact-item-value"><a href="mailto:support@hksvision.com">support@hksvision.com</a></div>
                     </div>
                     <div>
                         <div class="contact-item-label">Headquarters</div>
@@ -738,7 +732,7 @@ def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights
         "@type": "Product", "@id": url + "#product", "name": f"HKS Vision {name}", "url": url,
         "brand": {"@type": "Brand", "name": "HKS Vision"}, "manufacturer": {"@id": ORG_ID},
         "model": model, "sku": model, "category": category, "image": SITE + image,
-        "description": plain(desc), "countryOfOrigin": {"@type": "Country", "name": "Italy"},
+        "description": plain(desc),
         "additionalProperty": [{"@type": "PropertyValue", "name": plain(k), "value": plain(v)} for k, v in spec_rows],
     }
     ld = jsonld(product, breadcrumb(("Home", ""), ("Products", "products.html"), (name, path)))
