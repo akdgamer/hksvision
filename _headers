@@ -21,3 +21,5 @@
   X-Robots-Tag: noindex
 /CNAME
   X-Robots-Tag: noindex
+/tools/*
+  X-Robots-Tag: noindex
