@@ -1,6 +1,6 @@
 # HKS Vision Website
 
-The official website of HKS Vision: industrial cameras and LED color analyzers, made in Italy. Plain HTML, CSS and a little JavaScript, hosted on Cloudflare Pages.
+The official website of HKS Vision: industrial cameras and LED color analyzers, designed in Italy. Plain HTML, CSS and a little JavaScript, hosted on Cloudflare Pages.
 
 ## Project Structure
 

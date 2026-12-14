@@ -150,7 +150,7 @@ FOOTER = f'''    <footer class="footer">
             <div class="footer-brand">
                 <img src="images/hks-vision-logo.png" alt="HKS Vision" width="400" height="338" loading="lazy" decoding="async">
                 <p>Professional LED color measurement &amp; industrial vision systems. Engineered in Italy.</p>
-                <div class="made-in-italy">{FLAG}<span>Made in Italy</span></div>
+                <div class="made-in-italy">{FLAG}<span>Designed in Italy</span></div>
             </div>
             <div>
                 <div class="footer-col-title">Products</div>
@@ -276,9 +276,9 @@ def write(name, html):
 
 
 # ── Home ────────────────────────────────────────────────────────────────────
-home = head("HKS Vision | Industrial Cameras & LED Color Analyzers, Made in Italy",
-            "HKS Vision makes machine vision cameras and LED color analyzers in Italy: 12.3MP and 20MP industrial cameras, a 1,600 fps high-speed camera, and CIE color measurement.",
-            "HKS Vision, HKSVision, industrial camera, machine vision camera, high-speed camera, 1600 fps camera, 20MP camera, LED color analyzer, color measurement, Made in Italy",
+home = head("HKS Vision | Industrial Cameras & LED Color Analyzers",
+            "HKS Vision designs machine vision cameras and LED color analyzers in Italy: 12.3MP and 20MP industrial cameras, a 1,600 fps high-speed camera, and CIE color measurement.",
+            "HKS Vision, HKSVision, industrial camera, machine vision camera, high-speed camera, 1600 fps camera, 20MP camera, LED color analyzer, color measurement, Designed in Italy",
             "", ld=jsonld(ORG, WEBSITE)) + nav("Home") + f'''
     <main class="page">
         <section class="hero">
@@ -292,7 +292,7 @@ home = head("HKS Vision | Industrial Cameras & LED Color Analyzers, Made in Ital
             <div class="hero-content">
                 <div class="hero-eyebrow">
                     <div class="hero-eyebrow-line"></div>
-                    <span class="label">Made in Italy · Professional Vision Systems</span>
+                    <span class="label">Designed in Italy · Professional Vision Systems</span>
                 </div>
                 <h1 class="hero-title">
                     <span class="sr-only">HKS Vision: </span>The Third<br>
@@ -315,7 +315,7 @@ home = head("HKS Vision | Industrial Cameras & LED Color Analyzers, Made in Ital
 
             <div class="hero-badge">
                 {FLAG}
-                <span class="made-in-italy">Made in Italy</span>
+                <span class="made-in-italy">Designed in Italy</span>
             </div>
         </section>
 
@@ -365,7 +365,7 @@ home = head("HKS Vision | Industrial Cameras & LED Color Analyzers, Made in Ital
                 <a class="btn-outline" href="about.html">Our Story {ARROW}</a>
             </div>
             <div class="feature-tiles">
-                <div class="feature-tile"><div class="feature-tile-title">Italian<br>Engineering</div><div class="feature-tile-desc">Crafted in Italy</div></div>
+                <div class="feature-tile"><div class="feature-tile-title">Italian<br>Engineering</div><div class="feature-tile-desc">Designed in Italy</div></div>
                 <div class="feature-tile"><div class="feature-tile-title">Precision<br>Optics</div><div class="feature-tile-desc">Sub-nanometer accuracy</div></div>
                 <div class="feature-tile"><div class="feature-tile-title">Industrial<br>Grade</div><div class="feature-tile-desc">IP65 certified</div></div>
                 <div class="feature-tile"><div class="feature-tile-title">Global<br>Standards</div><div class="feature-tile-desc">ISO 9001 compliant</div></div>
@@ -568,8 +568,8 @@ def value_cards(items):
 
 
 about = head("About HKS Vision | Italian Machine Vision & Color Measurement",
-             "HKS Vision is an Italian maker of industrial machine vision cameras, high-speed cameras and LED color analyzers: precision instruments, designed and engineered in Italy.",
-             "HKS Vision, about, Italian engineering, color measurement company, machine vision, Made in Italy",
+             "HKS Vision is an Italian company designing industrial machine vision cameras, high-speed cameras and LED color analyzers: precision instruments, designed and engineered in Italy.",
+             "HKS Vision, about, Italian engineering, color measurement company, machine vision, Designed in Italy",
              "about.html", ld=jsonld({"@type": "AboutPage", "url": page_url("about.html"), "name": "About HKS Vision", "about": {"@id": ORG_ID}},
                                      breadcrumb(("Home", ""), ("About", "about.html")))) + nav("About") + f'''
     <main class="page">
@@ -585,7 +585,7 @@ about = head("About HKS Vision | Italian Machine Vision & Color Measurement",
                         <div class="scan-visual-label">HKS Vision — Italy</div>
                         <div class="scan-visual-line"></div>
                     </div>
-                    <div class="visual-caption">{FLAG}<span>Made in Italy</span></div>
+                    <div class="visual-caption">{FLAG}<span>Designed in Italy</span></div>
                 </div>
 
                 <div class="about-text">
@@ -730,7 +730,7 @@ def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights
     url = page_url(path)
     product = {
         "@type": "Product", "@id": url + "#product", "name": f"HKS Vision {name}", "url": url,
-        "brand": {"@type": "Brand", "name": "HKS Vision"}, "manufacturer": {"@id": ORG_ID},
+        "brand": {"@type": "Brand", "name": "HKS Vision"},
         "model": model, "sku": model, "category": category, "image": SITE + image,
         "description": plain(desc),
         "additionalProperty": [{"@type": "PropertyValue", "name": plain(k), "value": plain(v)} for k, v in spec_rows],
@@ -773,8 +773,8 @@ def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights
 
 write("led-color-analyzer.html", detail_page(
     ("LED Color Analyzer for CIE Color & CCT Measurement | HKS Vision",
-     "The HKS Vision LED Color Analyzer measures CIE 1931/1976 chromaticity, CCT from 1000K to 20000K and 380–780 nm spectra with ±0.1 ΔE* accuracy. Made in Italy.",
-     "LED color analyzer, color measurement, spectral analysis, HKS Vision, color testing equipment, Made in Italy, industrial color sensor",
+     "The HKS Vision LED Color Analyzer measures CIE 1931/1976 chromaticity, CCT from 1000K to 20000K and 380–780 nm spectra with ±0.1 ΔE* accuracy. Designed in Italy.",
+     "LED color analyzer, color measurement, spectral analysis, HKS Vision, color testing equipment, Designed in Italy, industrial color sensor",
      "led-color-analyzer.html", "images/led-analyzer-product.jpeg"),
     "01", "LED Color Analyzer", "HKS-LCA SERIES", LED_DESC, LED_VISUAL.replace("\n                    ", "\n                "), LED_SPECS,
     "Features",
@@ -793,7 +793,7 @@ write("led-color-analyzer.html", detail_page(
 write("cd12mp-cs-camera.html", detail_page(
     ("CD12MP-CS 12.3MP C/CS-Mount Industrial Camera | HKS Vision",
      "The HKS Vision CD12MP-CS: a 12.3MP industrial camera with C/CS mount and adjustable back focus, for high-precision color analysis and spectral measurement.",
-     "HKS Vision CD12MP-CS, industrial camera, 12.3MP camera, C/CS mount camera, color analysis camera, spectral measurement, HKS Vision, Made in Italy",
+     "HKS Vision CD12MP-CS, industrial camera, 12.3MP camera, C/CS mount camera, color analysis camera, spectral measurement, HKS Vision, Designed in Italy",
      "cd12mp-cs-camera.html", "images/cd12mp-cs-camera.jpg"),
     "02", "CD12MP-CS Industrial Camera", "HKS-CD12MP-CS", CAM_DESC, CAM_VISUAL.replace("\n                    ", "\n                "), CAM_SPECS,
     "Highlights",
