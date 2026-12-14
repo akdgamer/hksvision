@@ -1,6 +1,6 @@
 # HKS Vision Website
 
-This is the official website for HKS Vision's LED Color Analyzer product. The website is built using HTML and CSS, designed to be hosted on GitHub Pages.
+The official website of HKS Vision: industrial cameras and LED color analyzers, made in Italy. Plain HTML, CSS and a little JavaScript, hosted on Cloudflare Pages.
 
 ## Project Structure
 
@@ -8,11 +8,12 @@ This is the official website for HKS Vision's LED Color Analyzer product. The we
 hksvision/
 ├── images/
 │   ├── hks-vision-logo.png        (transparent logo, shown white on the dark theme)
-│   ├── hks-vision-icon.png        (favicon)
+│   ├── hks-vision-icon.png        (original icon artwork)
+│   ├── favicon-48.png, icon-192.png, apple-touch-icon.png
 │   ├── led-analyzer-product.jpeg
-│   ├── cd12mp-cs-camera.png
+│   ├── cd12mp-cs-camera.jpg       (web-sized; cd12mp-cs-camera.png is the 5.5 MB original)
 │   ├── cd20mp-camera.jpg
-│   └── high-speed-camera.png
+│   └── high-speed-camera.jpg      (high-speed-camera.png is the original)
 ├── index.html                     (home)
 ├── products.html
 ├── led-color-analyzer.html        (product detail)
@@ -22,12 +23,23 @@ hksvision/
 ├── technology.html
 ├── about.html
 ├── contact.html                   (Formspree contact form)
+├── 404.html                       (served for unknown URLs)
 ├── styles.css                     (shared dark theme)
 ├── main.js                        (mobile menu + contact form)
+├── favicon.ico
+├── sitemap.xml, robots.txt
+├── _headers                       (Cloudflare Pages: caching and security headers)
 └── README.md
 ```
 
 Every page repeats the same nav and footer markup; when you change one, change it on all pages.
+
+## Hosting and SEO
+
+- Hosted on **Cloudflare Pages** (project `hksvision`), deployed automatically from `main`. DNS is on Cloudflare; the domain is registered at GoDaddy.
+- Cloudflare serves pages without `.html` (`/products`), so internal links, canonical tags and the sitemap use those URLs. Assets use root-relative paths (`/images/...`).
+- `styles.css` and `main.js` are linked with a `?v=<hash>` and cached for a year; change the hash in every page's `<head>` when you edit them.
+- Each page has JSON-LD structured data: Organization and WebSite on the home page, Product and BreadcrumbList on product pages.
 
 ## Setup Instructions
 

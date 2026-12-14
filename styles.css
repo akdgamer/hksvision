@@ -1055,6 +1055,47 @@ a.footer-link:hover { color: var(--text); }
     letter-spacing: 0.08em;
 }
 
+/* Screen-reader-only text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* FAQ (product pages) */
+.faq { margin-top: 80px; }
+.faq-heading {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--text);
+    margin: 16px 0 40px;
+}
+.faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+}
+.faq-item { background: var(--surface); padding: 32px; }
+.faq-q {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+}
+.faq-a { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
 /* Tablet */
 @media (max-width: 1024px) {
     .hero-stats { display: none; }
@@ -1108,7 +1149,9 @@ a.footer-link:hover { color: var(--text); }
     .product-detail .product-visual { position: relative; top: 0; }
     .values-grid,
     .values-grid.cols-4,
+    .faq-list,
     .perf-grid { grid-template-columns: 1fr; }
+    .faq-item { padding: 24px; }
     .specs-section { padding: 32px 24px; }
     .form-row { grid-template-columns: 1fr; }
     .tech-step { grid-template-columns: 60px 1fr; }
