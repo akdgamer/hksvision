@@ -7,13 +7,27 @@ This is the official website for HKS Vision's LED Color Analyzer product. The we
 ```
 hksvision/
 ├── images/
-│   ├── hks-vision-logo-horizontal.png
-│   ├── hks-vision-icon.png
-│   └── led-analyzer-product.jpg
-├── index.html
-├── styles.css
+│   ├── hks-vision-logo.png        (transparent logo, shown white on the dark theme)
+│   ├── hks-vision-icon.png        (favicon)
+│   ├── led-analyzer-product.jpeg
+│   ├── cd12mp-cs-camera.png
+│   ├── cd20mp-camera.jpg
+│   └── high-speed-camera.png
+├── index.html                     (home)
+├── products.html
+├── led-color-analyzer.html        (product detail)
+├── cd12mp-cs-camera.html          (product detail)
+├── cd20mp-camera.html             (product detail)
+├── high-speed-camera.html         (product detail)
+├── technology.html
+├── about.html
+├── contact.html                   (Formspree contact form)
+├── styles.css                     (shared dark theme)
+├── main.js                        (mobile menu + contact form)
 └── README.md
 ```
+
+Every page repeats the same nav and footer markup; when you change one, change it on all pages.
 
 ## Setup Instructions
 
@@ -44,7 +58,8 @@ To run the website locally:
 3. Make your changes and test them locally
 4. Commit and push changes to deploy to GitHub Pages
 
-## Brand Colors
+## Design
 
-The website uses HKS Vision's official blue color:
-- Primary Blue: #0046B5 
+Dark "precision instrument" theme. Colors and fonts are CSS custom properties at the top of `styles.css`:
+- Accent blue: `#1847D4`
+- Fonts (Google Fonts): Space Grotesk (headings), DM Sans (body), DM Mono (labels and specs) 

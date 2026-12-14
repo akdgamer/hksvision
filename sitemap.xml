@@ -1,39 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <!-- Homepage -->
     <url>
         <loc>https://www.hksvision.com/</loc>
-        <lastmod>2026-01-10</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
-    
-    <!-- Main sections -->
     <url>
-        <loc>https://www.hksvision.com/#features</loc>
-        <lastmod>2026-01-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>https://www.hksvision.com/#specifications</loc>
-        <lastmod>2026-01-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>https://www.hksvision.com/#about</loc>
-        <lastmod>2026-01-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    
-    <url>
-        <loc>https://www.hksvision.com/#contact</loc>
-        <lastmod>2026-01-10</lastmod>
+        <loc>https://www.hksvision.com/products.html</loc>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
-</urlset> 
+    <url>
+        <loc>https://www.hksvision.com/led-color-analyzer.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.hksvision.com/cd12mp-cs-camera.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.hksvision.com/technology.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.hksvision.com/about.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.hksvision.com/contact.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.hksvision.com/cd20mp-camera.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.hksvision.com/high-speed-camera.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+</urlset>
