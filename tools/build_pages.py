@@ -206,6 +206,8 @@ GUIDES = [
      "Instruments, test conditions, tolerances and common mistakes when measuring LED color and color temperature."),
     ("led-color-metrics-explained.html", "LED Color Metrics Explained",
      "CIE xy, u′v′, CCT, Duv, dominant wavelength, HSI, CRI and ΔE: what the numbers on an LED report mean."),
+    ("led-analyzer-vs-spectrometer-vs-colorimeter.html", "LED Analyzer vs Spectrometer vs Colorimeter",
+     "How the three instruments differ, what each one measures and which to use in production or in the lab."),
 ]
 
 
@@ -215,7 +217,9 @@ def guide_cards(indent="                ", skip=None):
 {indent}        <span class="guide-card-desc">{d}</span>
 {indent}        <span class="guide-card-more">Read the guide {ARROW}</span>
 {indent}    </a>''' for slug, t, d in GUIDES if slug != skip)
-    return f'{indent}<div class="guide-grid">\n{cards}\n{indent}</div>'
+    n = sum(1 for g in GUIDES if g[0] != skip)
+    cls = "guide-grid cols-2" if n % 2 == 0 else "guide-grid"
+    return f'{indent}<div class="{cls}">\n{cards}\n{indent}</div>'
 
 
 # Product data. Spec values follow the existing site's published specs.
@@ -814,6 +818,9 @@ def faq_html(faqs):
 '''
 
 
+LLM_PRODUCTS = []   # (name, model, path, description, spec rows, faqs) for llms-full.txt
+
+
 def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights_label, highlights, cols,
                 category, faqs, extra="", alt_names=None):
     title, mdesc, keywords, path, image = meta
@@ -831,6 +838,7 @@ def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights
         {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
         for q, a in faqs]}
     ld = jsonld(product, faq_ld, breadcrumb(("Home", ""), ("Products", "products.html"), (name, path)))
+    LLM_PRODUCTS.append((name, model, path, plain(desc), spec_rows, faqs))
     return head(title, mdesc, keywords, path, image, og_type="product", ld=ld) + nav("Products") + f'''
     <main class="page">
         <div class="section">
@@ -1685,6 +1693,52 @@ build_catalogue()
 # ── LED colour measurement guides ───────────────────────────────────────────
 GUIDE_PUBLISHED = "2026-12-16"
 
+# Short, self-contained answers: shown on each guide and marked up as FAQPage for search and AI assistants.
+GUIDE_FAQS = {
+    "what-is-an-led-color-analyzer.html": [
+        ("What does an LED color analyzer measure?",
+         "The color and brightness of individual LEDs, reported as CIE 1931 xy and CIE 1976 u′v′ chromaticity, dominant wavelength, correlated color temperature (CCT), RGB, and hue, saturation and intensity (HSI)."),
+        ("What is the difference between an LED color analyzer and a spectrometer?",
+         "A spectrometer records the full spectrum of one light source at a time and is mainly used in the lab, for example to measure color rendering (CRI). A multi-channel LED color analyzer measures the color and brightness of many LEDs in parallel through fiber-optic probes, which makes it faster and simpler for production testing. See <a href=\"led-analyzer-vs-spectrometer-vs-colorimeter.html\">LED analyzer vs spectrometer vs colorimeter</a>."),
+        ("Where are LED color analyzers used?",
+         "In electronics production test fixtures, LED luminaire and module manufacturing, automotive lighting, displays and backlit panels, and quality-control and R&amp;D labs."),
+        ("How many channels does an LED color analyzer need?",
+         "One channel, with its own fiber probe, for each LED that has to be measured in the same test cycle. The HKS Vision LED Color Analyzer is available with 4, 6, 8, 12, 16 or 20 channels."),
+    ],
+    "how-to-measure-led-color.html": [
+        ("How do you measure the color of an LED?",
+         "Drive the LED at its normal operating current, let it reach a stable temperature, collect its light with a fiber-optic probe held at a fixed distance and angle, and convert the reading to CIE values such as xy or u′v′, dominant wavelength or CCT. Then compare the result with a limit or a golden sample."),
+        ("How do you measure LED color temperature (CCT)?",
+         "Measure the LED's chromaticity, convert it to correlated color temperature, and report Duv as well, because two white LEDs with the same CCT can still look greenish or pinkish. CCT only applies to white light; colored LEDs are described by dominant wavelength."),
+        ("Why do LED color readings change from one measurement to the next?",
+         "The usual causes are changes in drive current or LED temperature, a probe that moves or tilts, ambient light, light leaking from neighbouring LEDs, and dirty or chipped fiber ends."),
+        ("What tolerance should be used for LED color?",
+         "Limits are normally written as Δu′v′, as MacAdam ellipse steps (SDCM), or as ΔE against a golden sample. Tolerances of 3 MacAdam steps or tighter are common where LEDs are seen side by side."),
+    ],
+    "led-color-metrics-explained.html": [
+        ("What is the difference between CIE xy and u′v′?",
+         "Both describe a color point without its brightness. CIE 1931 xy is used on LED datasheets and bin definitions; CIE 1976 u′v′ spaces colors more evenly as people see them, so it is preferred for tolerances such as Δu′v′."),
+        ("What is Duv?",
+         "The distance of a white light's color point from the blackbody (Planckian) curve. Positive Duv looks greenish and negative Duv looks pinkish. It is reported together with CCT."),
+        ("What is dominant wavelength?",
+         "The single wavelength whose hue matches a colored LED's color. It is found by drawing a line from the white point through the LED's color point to the edge of the CIE diagram, and is used for red, amber, green and blue LEDs."),
+        ("Can CRI be measured on a production line?",
+         "CRI and TM-30 need the full spectrum, so they are normally measured in the lab with a spectroradiometer. Production testing usually checks chromaticity, dominant wavelength, CCT and intensity on every LED."),
+    ],
+    "led-analyzer-vs-spectrometer-vs-colorimeter.html": [
+        ("Is an LED analyzer a spectrometer?",
+         "No. A spectrometer records the full spectrum of the light. Most production LED analyzers measure each channel's red, green and blue content with color sensors and calculate the color values from that, which lets them measure many LEDs in parallel. Technically they are multi-channel colorimeters built for LED testing."),
+        ("Can an LED analyzer measure CRI?",
+         "No. Color rendering (CRI and TM-30) needs the full spectrum, so it is measured with a spectrometer or spectroradiometer."),
+        ("Which is best for production LED testing?",
+         "A multi-channel LED analyzer, because it tests many LEDs in one short cycle and fits inside test fixtures. The HKS Vision LED Color Analyzer tests up to 20 LEDs in under 300 ms."),
+        ("What is the difference between a spectrometer and a spectroradiometer?",
+         "A spectroradiometer is a spectrometer that is calibrated to measure absolute quantities, such as irradiance or luminance, as well as the shape of the spectrum."),
+        ("Can a colorimeter measure colored LEDs accurately?",
+         "Yes, with care. Filter-based colorimeters, and the color sensors in LED analyzers, can read narrow-band colored LEDs less accurately than white light, because small mismatches between their filters and the CIE color-matching functions matter more. Calibrating against reference LEDs of the same color removes most of that error."),
+    ],
+}
+
 
 def guide_page(slug, title, mdesc, keywords, h1, intro, body):
     url = page_url(slug)
@@ -1699,7 +1753,14 @@ def guide_page(slug, title, mdesc, keywords, h1, intro, body):
     }
     more = "\n".join(f'                            <li><a href="{g}">{t}</a></li>'
                      for g, t, _ in GUIDES if g != slug)
-    ld = jsonld(article, breadcrumb(("Home", ""), ("Guides", "guides.html"), (plain(h1), slug)))
+    faqs = GUIDE_FAQS.get(slug, [])
+    nodes = [article]
+    if faqs:
+        nodes.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+            for q, a in faqs]})
+    faq_block = "\n" + faq_html(faqs) if faqs else ""
+    ld = jsonld(*nodes, breadcrumb(("Home", ""), ("Guides", "guides.html"), (plain(h1), slug)))
     write(slug, head(title, mdesc, keywords, slug, og_type="article", ld=ld) + nav("Guides") + f'''
     <main class="page">
         <div class="section">
@@ -1734,7 +1795,7 @@ def guide_page(slug, title, mdesc, keywords, h1, intro, body):
                     </div>
                 </aside>
             </div>
-        </div>
+{faq_block}        </div>
 
 {CTA_BAND}    </main>
 
@@ -1793,6 +1854,7 @@ guide_page(
                             </tbody>
                         </table>
                     </div>
+                    <p>For a side-by-side comparison, see <a href="led-analyzer-vs-spectrometer-vs-colorimeter.html">LED analyzer vs spectrometer vs colorimeter</a>.</p>
 
                     <h2>Where LED color analyzers are used</h2>
                     <ul>
@@ -1955,10 +2017,71 @@ guide_page(
                     <p>Chromaticity, dominant wavelength, CCT and HSI can be measured quickly on every LED in production. Color rendering (CRI and TM-30) needs the full spectrum and is normally measured in the lab with a spectroradiometer. The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> reports CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for up to 20 LEDs at once. For test setup advice, see <a href="how-to-measure-led-color.html">how to measure LED color and CCT</a>.</p>''')
 
 
+guide_page(
+    "led-analyzer-vs-spectrometer-vs-colorimeter.html",
+    "LED Analyzer vs Spectrometer vs Colorimeter | HKS Vision Guide",
+    "LED analyzer, spectrometer or colorimeter? How the three instruments measure LED color, what each reports, and which to use for production testing or lab work.",
+    "LED analyzer vs spectrometer, LED analyser vs spectrometer, LED colour analyser vs colorimeter, spectrometer vs colorimeter, LED color measurement instrument, LED tester, spectroradiometer",
+    "LED Analyzer vs Spectrometer vs Colorimeter",
+    "Three ways to measure LED color: how each instrument works, what it can and can't measure, and which one fits production testing or lab work.",
+    '''                    <p><strong>Short answer:</strong> use a <strong>multi-channel LED analyzer</strong> (LED colour analyser) to check the color and brightness of many LEDs in production, a <strong>spectrometer</strong> or spectroradiometer when you need the full spectrum, color rendering (CRI, TM-30) or the highest laboratory accuracy, and a <strong>colorimeter</strong> for quick color and luminance readings of a single light source or display. Many manufacturers use all three: a spectrometer in the lab to set reference values, and LED analyzers on the line to test every part.</p>
+
+                    <h2>The three instruments in brief</h2>
+                    <ul>
+                        <li><strong>LED analyzer.</strong> A fiber-optic probe sits over each LED and carries its light to a color sensor, one per channel. All channels are measured at the same time, and each LED's color and brightness are reported as chromaticity, dominant wavelength, CCT, hue, saturation and relative intensity. It is built to sit inside a test fixture and report pass or fail to the test system.</li>
+                        <li><strong>Spectrometer.</strong> A diffraction grating spreads the light into its spectrum and a detector array records the intensity at every wavelength. Every color value can be calculated from the spectrum, including color rendering, peak wavelength and spectral width. A <em>spectroradiometer</em> is a spectrometer calibrated to give absolute values.</li>
+                        <li><strong>Colorimeter.</strong> Three or more detectors behind filters that imitate the CIE color-matching functions measure the tristimulus values X, Y and Z directly. Colorimeters are fast and compact, but cannot calculate color rendering, and their accuracy depends on how closely the filters match the CIE functions. <em>Imaging colorimeters</em> use a camera to measure a whole display or many LEDs in one picture.</li>
+                    </ul>
+                    <p>Technically, most production LED analyzers are multi-channel colorimeters: they use color sensors rather than a spectrum, and add fiber probes, parallel channels and test-system interfaces for LED testing.</p>
+
+                    <h2>Side-by-side comparison</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col"></th><th scope="col">LED analyzer</th><th scope="col">Spectrometer</th><th scope="col">Colorimeter</th></tr></thead>
+                            <tbody>
+                                <tr><td>How it measures</td><td>Color sensor behind a fiber probe, one per LED</td><td>Full spectrum through a diffraction grating</td><td>Filtered detectors that imitate the CIE functions</td></tr>
+                                <tr><td>LEDs per measurement</td><td>Many, in parallel (one per channel)</td><td>Usually one</td><td>Usually one; a whole display for imaging types</td></tr>
+                                <tr><td>Speed</td><td>Fast: all channels at once</td><td>Slower: exposure time per point</td><td>Fast</td></tr>
+                                <tr><td>Main outputs</td><td>xy, u′v′, dominant wavelength, CCT, HSI, relative intensity</td><td>Spectrum and every color metric</td><td>XYZ, xy, u′v′, CCT, luminance</td></tr>
+                                <tr><td>Color rendering (CRI, TM-30)</td><td>No</td><td>Yes</td><td>No</td></tr>
+                                <tr><td>Absolute brightness</td><td>No: relative intensity for comparing LEDs</td><td>Yes, when calibrated as a spectroradiometer</td><td>Luminance, when calibrated</td></tr>
+                                <tr><td>Typical place</td><td>Production test fixtures and end-of-line test</td><td>Laboratory, R&amp;D, reference measurements</td><td>Display calibration, spot checks</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>When to use an LED analyzer</h2>
+                    <ul>
+                        <li>You need to test several LEDs on every board or product, within a short cycle time.</li>
+                        <li>The question is pass or fail: is each LED fitted, lit, bright enough and the right color?</li>
+                        <li>The instrument has to fit inside a test fixture and talk to a test system over USB or RS232.</li>
+                    </ul>
+
+                    <h2>When to use a spectrometer</h2>
+                    <ul>
+                        <li>You need the spectrum itself, peak wavelength or spectral width.</li>
+                        <li>You need color rendering (CRI Ra and R9, or TM-30 Rf and Rg).</li>
+                        <li>You are characterising a new LED or luminaire, setting reference values or checking a supplier's data.</li>
+                    </ul>
+
+                    <h2>When to use a colorimeter</h2>
+                    <ul>
+                        <li>You need quick color and luminance readings of one light source or display at a time.</li>
+                        <li>You are calibrating or checking displays, where imaging colorimeters can measure the whole screen at once.</li>
+                    </ul>
+
+                    <h2>Using them together</h2>
+                    <p>A common approach is to measure a set of known-good LEDs with a spectrometer in the lab, calibrate the LED analyzer to those reference values, and then let the analyzer test every LED on the line. This combines the spectrometer's accuracy with the analyzer's speed and channel count. <a href="how-to-measure-led-color.html">How to measure LED color and CCT</a> covers the test conditions that keep both consistent.</p>
+
+                    <h2>LED analyzers from HKS Vision</h2>
+                    <p>The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> is a multi-channel LED analyser for production testing, available with 4, 6, 8, 12, 16 or 20 fiber-optic channels (HKS-4P to HKS-20P, see the <a href="led-color-analyzer.html#models-title">model comparison</a>). It measures all channels in parallel, 20 LEDs in under 300 ms, and reports CIE 1931 xy (±0.01), CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232. Users can calibrate xy, dominant wavelength and intensity against their own reference LEDs.</p>
+''')
+
+
 # Guides hub
 write("guides.html", head(
     "LED Color Measurement Guides | HKS Vision",
-    "Practical guides to LED color measurement: what an LED color analyzer is, how to measure LED color and CCT, and what CIE xy, u′v′, CCT, Duv, CRI and ΔE mean.",
+    "Practical guides to LED color measurement: what an LED color analyzer is, how it compares with a spectrometer or colorimeter, how to measure LED color and CCT, and what CIE xy, u′v′, CCT, Duv, CRI and ΔE mean.",
     "LED color measurement guide, LED colour analyser, LED color analyzer, measure LED CCT, CIE chromaticity, LED testing",
     "guides.html", ld=jsonld(
         {"@type": "CollectionPage", "@id": page_url("guides.html") + "#page", "name": "LED Color Measurement Guides",
@@ -2025,6 +2148,7 @@ SITEMAP = [
     ("what-is-an-led-color-analyzer.html", "0.8", "monthly", ["images/hks-vision-hks-4p-led-analyser.jpg"]),
     ("how-to-measure-led-color.html", "0.8", "monthly", []),
     ("led-color-metrics-explained.html", "0.8", "monthly", []),
+    ("led-analyzer-vs-spectrometer-vs-colorimeter.html", "0.8", "monthly", []),
     ("about.html", "0.6", "monthly", []),
     ("contact.html", "0.6", "yearly", []),
 ]
@@ -2044,3 +2168,55 @@ for path, prio, freq, imgs in SITEMAP:
                                  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
                                  + "\n".join(entries) + "\n</urlset>\n", encoding="utf-8")
 print("wrote sitemap.xml")
+
+
+# ── llms.txt / llms-full.txt: plain-text summaries for AI assistants (llmstxt.org) ──
+def md(s):
+    return plain(s).replace("&amp;", "&")
+
+
+ABOUT_LINE = plain(ORG["description"])
+llms = [f"# HKS Vision", "", f"> {ABOUT_LINE}", "",
+        "HKS Vision makes the HKS Vision LED Color Analyzer (also written LED colour analyser or LED analyser), "
+        f"a multi-channel fiber-optic instrument for production LED testing, in six models: {MODEL_LIST} "
+        f"({CHANNEL_OPTIONS} channels). It also makes industrial machine vision cameras. "
+        "Contact: info@hksvision.com. Prices and datasheets are available on request.", "",
+        "## Products", ""]
+for name, model, path, desc, rows, faqs in LLM_PRODUCTS:
+    llms.append(f"- [{name} ({model})]({page_url(path)}): {desc}")
+llms += ["", "## LED analyser models", ""]
+for model, n in LED_MODELS:
+    llms.append(f"- [{model}, {n}-channel LED analyser]({page_url(model_slug(n))}): {md(MODEL_COPY[n][0])}")
+llms += ["", "## Guides", ""]
+for g, t, d in GUIDES:
+    llms.append(f"- [{t}]({page_url(g)}): {md(d)}")
+llms += ["", "## Documents", "",
+         f"- [LED analyser datasheet (PDF)]({SITE}{DATASHEET}): specifications for all six models",
+         f"- [Product catalogue (PDF)]({SITE}{CATALOGUE}): all HKS Vision products",
+         "", "## Company", "",
+         f"- [About HKS Vision]({page_url('about.html')}): who we are, designed in Italy",
+         f"- [Technology]({page_url('technology.html')}): how the LED analyser measures color",
+         f"- [Contact]({page_url('contact.html')}): quotes, datasheets and support; replies within one business day",
+         "", "## Optional", "",
+         f"- [Full product details]({SITE}llms-full.txt): every specification and FAQ in one file", ""]
+(OUT / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
+
+full = [f"# HKS Vision: full product details", "", f"> {ABOUT_LINE}", "",
+        f"Website: {SITE}  ", "Email: info@hksvision.com  ", "Prices: on request", ""]
+for name, model, path, desc, rows, faqs in LLM_PRODUCTS:
+    full += [f"## {name} ({model})", "", f"URL: {page_url(path)}", "", desc, "", "### Specifications", ""]
+    full += [f"- {md(k)}: {md(v)}" for k, v in rows]
+    if name == "LED Color Analyzer":
+        full += ["", "### Models", ""]
+        full += [f"- {m}: {n} channels, {page_url(model_slug(n))}. {md(MODEL_COPY[n][0])}" for m, n in LED_MODELS]
+    full += ["", "### Questions and answers", ""]
+    for q, a in faqs:
+        full += [f"**{md(q)}**", md(a), ""]
+full += ["## Guides", ""]
+for g, t, d in GUIDES:
+    full.append(f"- [{t}]({page_url(g)}): {md(d)}")
+    for q, a in GUIDE_FAQS.get(g, []):
+        full.append(f"  - {md(q)} {md(a)}")
+full.append("")
+(OUT / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
+print("wrote llms.txt, llms-full.txt")

@@ -26,17 +26,21 @@ hksvision/
 ├── technology.html
 ├── guides.html                    (LED measurement guides hub)
 ├── what-is-an-led-color-analyzer.html, how-to-measure-led-color.html,
-│   led-color-metrics-explained.html (guides)
+│   led-color-metrics-explained.html,
+│   led-analyzer-vs-spectrometer-vs-colorimeter.html (guides)
 ├── about.html
 ├── contact.html                   (Formspree contact form)
 ├── 404.html                       (served for unknown URLs)
 ├── styles.css                     (shared dark theme)
 ├── main.js                        (mobile menu + contact form)
 ├── favicon.ico
-├── sitemap.xml, robots.txt
+├── sitemap.xml, robots.txt         (robots.txt allows AI crawlers by name)
+├── llms.txt, llms-full.txt        (plain-text site summary for AI assistants, generated)
+├── <32-hex>.txt                   (IndexNow key; must stay deployed)
 ├── _headers                       (Cloudflare Pages: caching and security headers)
 ├── _redirects                     (spelling variants such as /led-analyser → /led-color-analyzer)
-├── tools/build_pages.py           (generates the pages, 404 and sitemap)
+├── tools/build_pages.py           (generates the pages, 404, sitemap, llms.txt and PDFs)
+├── tools/indexnow.py              (tells Bing and other IndexNow engines about changed pages)
 └── README.md
 ```
 
@@ -55,7 +59,9 @@ It needs only Python 3. It also updates the `?v=` cache-busting hash for `styles
 - Hosted on **Cloudflare Pages** (project `hksvision`), deployed automatically from `main`. DNS is on Cloudflare; the domain is registered at GoDaddy.
 - Cloudflare serves pages without `.html` (`/products`), so internal links, canonical tags and the sitemap use those URLs. Assets use root-relative paths (`/images/...`).
 - `styles.css` and `main.js` are linked with a `?v=<hash>` and cached for a year; the generator updates the hash.
-- Each page has JSON-LD structured data: Organization and WebSite on the home page, Product and BreadcrumbList on product pages.
+- Each page has JSON-LD structured data: Organization and WebSite on the home page, Product, FAQPage and BreadcrumbList on product pages, TechArticle and FAQPage on guides.
+- AI search (AEO/GEO): `robots.txt` allows AI crawlers by name, `llms.txt` and `llms-full.txt` summarise the products for AI assistants, and every guide ends with short, self-contained FAQ answers. Products are price on request, so Product markup has no `offers` (Search Console's Product snippets warning is expected).
+- After a deploy goes live, run `python3 tools/indexnow.py` so Bing (which also feeds ChatGPT search and Copilot) recrawls the changed pages.
 
 ## Setup Instructions
 

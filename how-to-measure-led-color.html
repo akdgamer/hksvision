@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=436dbe9d">
+    <link rel="stylesheet" href="/styles.css?v=71e26290">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
@@ -71,6 +71,44 @@
           "url": "https://www.hksvision.com/images/hks-vision-logo.png"
         }
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.hksvision.com/how-to-measure-led-color#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you measure the color of an LED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drive the LED at its normal operating current, let it reach a stable temperature, collect its light with a fiber-optic probe held at a fixed distance and angle, and convert the reading to CIE values such as xy or u′v′, dominant wavelength or CCT. Then compare the result with a limit or a golden sample."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you measure LED color temperature (CCT)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Measure the LED's chromaticity, convert it to correlated color temperature, and report Duv as well, because two white LEDs with the same CCT can still look greenish or pinkish. CCT only applies to white light; colored LEDs are described by dominant wavelength."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do LED color readings change from one measurement to the next?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The usual causes are changes in drive current or LED temperature, a probe that moves or tilts, ambient light, light leaking from neighbouring LEDs, and dirty or chipped fiber ends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What tolerance should be used for LED color?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Limits are normally written as Δu′v′, as MacAdam ellipse steps (SDCM), or as ΔE against a golden sample. Tolerances of 3 MacAdam steps or tighter are common where LEDs are seen side by side."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -197,10 +235,34 @@
                         <ul class="aside-links">
                             <li><a href="/what-is-an-led-color-analyzer">What Is an LED Color Analyzer?</a></li>
                             <li><a href="/led-color-metrics-explained">LED Color Metrics Explained</a></li>
+                            <li><a href="/led-analyzer-vs-spectrometer-vs-colorimeter">LED Analyzer vs Spectrometer vs Colorimeter</a></li>
                         </ul>
                     </div>
                 </aside>
             </div>
+
+            <section class="faq" aria-labelledby="faq-title">
+                <div class="label">FAQ</div>
+                <h2 class="faq-heading" id="faq-title">Frequently asked questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3 class="faq-q">How do you measure the color of an LED?</h3>
+                        <p class="faq-a">Drive the LED at its normal operating current, let it reach a stable temperature, collect its light with a fiber-optic probe held at a fixed distance and angle, and convert the reading to CIE values such as xy or u′v′, dominant wavelength or CCT. Then compare the result with a limit or a golden sample.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-q">How do you measure LED color temperature (CCT)?</h3>
+                        <p class="faq-a">Measure the LED's chromaticity, convert it to correlated color temperature, and report Duv as well, because two white LEDs with the same CCT can still look greenish or pinkish. CCT only applies to white light; colored LEDs are described by dominant wavelength.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-q">Why do LED color readings change from one measurement to the next?</h3>
+                        <p class="faq-a">The usual causes are changes in drive current or LED temperature, a probe that moves or tilts, ambient light, light leaking from neighbouring LEDs, and dirty or chipped fiber ends.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-q">What tolerance should be used for LED color?</h3>
+                        <p class="faq-a">Limits are normally written as Δu′v′, as MacAdam ellipse steps (SDCM), or as ΔE against a golden sample. Tolerances of 3 MacAdam steps or tighter are common where LEDs are seen side by side.</p>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <section class="accent-band" aria-label="Contact us">

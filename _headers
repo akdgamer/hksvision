@@ -23,3 +23,9 @@
   X-Robots-Tag: noindex
 /tools/*
   X-Robots-Tag: noindex
+
+# Plain-text summaries for AI assistants
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,43 @@
+# HKS Vision
+
+> HKS Vision designs LED color analyzers and industrial machine vision cameras, including 12 MP and 20 MP cameras and a 1,600 fps high-speed camera. Designed and engineered in Italy.
+
+HKS Vision makes the HKS Vision LED Color Analyzer (also written LED colour analyser or LED analyser), a multi-channel fiber-optic instrument for production LED testing, in six models: HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P and HKS-20P (4, 6, 8, 12, 16 or 20 channels). It also makes industrial machine vision cameras. Contact: info@hksvision.com. Prices and datasheets are available on request.
+
+## Products
+
+- [LED Color Analyzer (HKS-LCA SERIES)](https://www.hksvision.com/led-color-analyzer): A multi-channel LED analyser that tests the color and brightness of up to 20 LEDs at once through 1 mm fiber-optic probes, reporting CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.
+- [CD12MP-CS Industrial Camera (HKS-CD12MP-CS)](https://www.hksvision.com/cd12mp-cs-camera): Professional 12.3 Megapixel industrial camera with adjustable back focus and versatile C/CS mount compatibility. Engineered for high-precision color analysis and spectral measurement.
+- [HS1600 High-Speed Camera (HKS-HS1600-10G)](https://www.hksvision.com/high-speed-camera): A 1,600 fps color camera built around Sony's IMX426 global shutter sensor. Captures fast motion on automation lines without blur, over 10GigE with GigE Vision and GenICam support.
+- [CD20MP-C Industrial Camera (HKS-CD20MP-C)](https://www.hksvision.com/cd20mp-camera): A compact 20 MP color camera with Sony's 1-inch IMX183 sensor. Bus powered over USB 3.0, with a 128 MB frame buffer and support for every major vision library.
+
+## LED analyser models
+
+- [HKS-4P, 4-channel LED analyser](https://www.hksvision.com/4-channel-led-analyser): A compact 4-channel LED analyser for small boards, single lamps and bench work.
+- [HKS-6P, 6-channel LED analyser](https://www.hksvision.com/6-channel-led-analyser): A 6-channel LED analyser for small panels, modules and compact test fixtures.
+- [HKS-8P, 8-channel LED analyser](https://www.hksvision.com/8-channel-led-analyser): An 8-channel LED analyser for control panels, keypads and multi-LED modules.
+- [HKS-12P, 12-channel LED analyser](https://www.hksvision.com/12-channel-led-analyser): A 12-channel LED analyser for HMI panels, LED bars and interior lighting.
+- [HKS-16P, 16-channel LED analyser](https://www.hksvision.com/16-channel-led-analyser): A 16-channel LED analyser for densely populated boards, LED strips and panelised PCBs.
+- [HKS-20P, 20-channel LED analyser](https://www.hksvision.com/20-channel-led-analyser): The 20-channel flagship: 20 LEDs tested in parallel in under 300 ms.
+
+## Guides
+
+- [What Is an LED Color Analyzer?](https://www.hksvision.com/what-is-an-led-color-analyzer): What an LED color analyzer (LED colour analyser) does, how it works, what it measures and how to choose one.
+- [How to Measure LED Color and CCT](https://www.hksvision.com/how-to-measure-led-color): Instruments, test conditions, tolerances and common mistakes when measuring LED color and color temperature.
+- [LED Color Metrics Explained](https://www.hksvision.com/led-color-metrics-explained): CIE xy, u′v′, CCT, Duv, dominant wavelength, HSI, CRI and ΔE: what the numbers on an LED report mean.
+- [LED Analyzer vs Spectrometer vs Colorimeter](https://www.hksvision.com/led-analyzer-vs-spectrometer-vs-colorimeter): How the three instruments differ, what each one measures and which to use in production or in the lab.
+
+## Documents
+
+- [LED analyser datasheet (PDF)](https://www.hksvision.com/datasheets/hks-vision-led-analyser-datasheet.pdf): specifications for all six models
+- [Product catalogue (PDF)](https://www.hksvision.com/catalogue/hks-vision-product-catalogue.pdf): all HKS Vision products
+
+## Company
+
+- [About HKS Vision](https://www.hksvision.com/about): who we are, designed in Italy
+- [Technology](https://www.hksvision.com/technology): how the LED analyser measures color
+- [Contact](https://www.hksvision.com/contact): quotes, datasheets and support; replies within one business day
+
+## Optional
+
+- [Full product details](https://www.hksvision.com/llms-full.txt): every specification and FAQ in one file

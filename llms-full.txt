@@ -1,0 +1,192 @@
+# HKS Vision: full product details
+
+> HKS Vision designs LED color analyzers and industrial machine vision cameras, including 12 MP and 20 MP cameras and a 1,600 fps high-speed camera. Designed and engineered in Italy.
+
+Website: https://www.hksvision.com/  
+Email: info@hksvision.com  
+Prices: on request
+
+## LED Color Analyzer (HKS-LCA SERIES)
+
+URL: https://www.hksvision.com/led-color-analyzer
+
+A multi-channel LED analyser that tests the color and brightness of up to 20 LEDs at once through 1 mm fiber-optic probes, reporting CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.
+
+### Specifications
+
+- Channels: 4, 6, 8, 12, 16 or 20 (HKS-4P, -6P, -8P, -12P, -16P, -20P)
+- Fiber Optics: 1 mm flexible fiber, 1 m long; fits light guide probes
+- Wavelength: 380–760 nm
+- Outputs: CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, CCT, RGB, hue, saturation, intensity
+- Accuracy: CIE xy ±0.01
+- Intensity: Relative, 0–99999; repeatability < 3%
+- Brightness Range: LEDs from 0 to 600 lm
+- Test Time: 20 channels in < 300 ms, in parallel
+- Interface: USB-C and RS232
+- Power: USB bus power or 8–24 V external
+- Calibration: User calibration of xy, dominant wavelength and intensity
+- Software: Free debugging tool and reference code
+- Size: 92 × 54 × 30 mm
+
+### Models
+
+- HKS-4P: 4 channels, https://www.hksvision.com/4-channel-led-analyser. A compact 4-channel LED analyser for small boards, single lamps and bench work.
+- HKS-6P: 6 channels, https://www.hksvision.com/6-channel-led-analyser. A 6-channel LED analyser for small panels, modules and compact test fixtures.
+- HKS-8P: 8 channels, https://www.hksvision.com/8-channel-led-analyser. An 8-channel LED analyser for control panels, keypads and multi-LED modules.
+- HKS-12P: 12 channels, https://www.hksvision.com/12-channel-led-analyser. A 12-channel LED analyser for HMI panels, LED bars and interior lighting.
+- HKS-16P: 16 channels, https://www.hksvision.com/16-channel-led-analyser. A 16-channel LED analyser for densely populated boards, LED strips and panelised PCBs.
+- HKS-20P: 20 channels, https://www.hksvision.com/20-channel-led-analyser. The 20-channel flagship: 20 LEDs tested in parallel in under 300 ms.
+
+### Questions and answers
+
+**What is an LED color analyzer?**
+An instrument that measures the color and brightness of individual LEDs and reports them as standard values such as CIE xy chromaticity, dominant wavelength and CCT. Manufacturers use it to check that every LED is fitted, lit and the right color.
+
+**Is an LED colour analyser the same as an LED color analyzer?**
+Yes. “LED colour analyser” is the British spelling, used in the UK, Europe and India, and “LED color analyzer” the American one. Both, like “LED analyser”, describe the same kind of instrument.
+
+**What does the HKS Vision LED Color Analyzer measure?**
+For each LED: RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′, for LEDs from 380 to 760 nm.
+
+**How many LEDs can it test at once?**
+There are six models, HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P and HKS-20P, with 4, 6, 8, 12, 16 and 20 channels respectively, one LED per channel. All channels are measured in parallel, and a 20-channel unit tests all 20 LEDs in under 300 ms.
+
+**How accurate is it?**
+CIE xy accuracy is ±0.01 and intensity repeatability is better than 3%. Intensity is a relative value from 0 to 99999 for comparing LEDs, not an absolute photometric unit. You can calibrate xy, dominant wavelength and intensity against your own reference LEDs.
+
+**How does it connect to a test system?**
+Over USB-C or RS232. It can be powered over USB or from an 8–24 V external supply, and comes with a free debugging tool and reference code.
+
+**Which fibers and probes does it use?**
+Flexible 1 mm fiber-optic cables, 1 m long, one per channel. It can be adapted to various light guide probes, which are not included.
+
+**How do I get a price or datasheet?**
+Email info@hksvision.com or use the contact form, with your application and the number of LEDs you need to test. We respond within one business day.
+
+## CD12MP-CS Industrial Camera (HKS-CD12MP-CS)
+
+URL: https://www.hksvision.com/cd12mp-cs-camera
+
+Professional 12.3 Megapixel industrial camera with adjustable back focus and versatile C/CS mount compatibility. Engineered for high-precision color analysis and spectral measurement.
+
+### Specifications
+
+- Resolution: 12.3 Megapixel
+- Mount: C/CS-Mount
+- Lens Focus: Adjustable back focus (12.5–22.4 mm)
+- Optical Range: 450–650 nm
+- Output Formats: RAW12/10/8, COMP8
+- Data Outputs: RGB, HSI, Wavelength, CCT, CIE xy
+
+### Questions and answers
+
+**What resolution is the CD12MP-CS?**
+It is a 12.3 megapixel industrial camera, built for detailed inspection and color analysis.
+
+**Which lenses fit the CD12MP-CS?**
+It takes C-mount and CS-mount lenses, with adjustable back focus from 12.5 to 22.4 mm.
+
+**Which image formats does it output?**
+RAW12, RAW10, RAW8 and COMP8, plus processed RGB, HSI, wavelength, CCT and CIE xy color data.
+
+**What is its optical range?**
+The camera is tuned for the 450–650 nm range used in color and spectral measurement.
+
+## HS1600 High-Speed Camera (HKS-HS1600-10G)
+
+URL: https://www.hksvision.com/high-speed-camera
+
+A 1,600 fps color camera built around Sony's IMX426 global shutter sensor. Captures fast motion on automation lines without blur, over 10GigE with GigE Vision and GenICam support.
+
+### Specifications
+
+- Sensor: Sony IMX426 global shutter CMOS
+- Sensor Format: 1/1.7″, 9.0 μm pixel size
+- Resolution: 0.5 MP color (816 × 624)
+- Frame Rate: Up to 1,594.75 fps at full resolution; up to 1,609.25 fps
+- Exposure Time: 0.0008–838.86 ms
+- Interface: 10GigE (works with slower Ethernet), CAT 6A cabling
+- Standards: GigE Vision / GenICam
+- Lens Mount: C-Mount
+- I/O: Hardware trigger, GPIO for trigger / flash sync
+
+### Questions and answers
+
+**How many frames per second does the HS1600 record?**
+Up to 1,594.75 fps at its full 816 × 624 resolution, and up to 1,609.25 fps.
+
+**Is it a global shutter camera?**
+Yes. It uses Sony's IMX426 global shutter CMOS sensor (1/1.7″, 9.0 μm pixels), so fast motion is captured without rolling-shutter skew.
+
+**What interface does it use?**
+10GigE with GigE Vision and GenICam support. It also works with slower Ethernet links and uses CAT 6A cabling.
+
+**Can it be synchronized with lighting or other machines?**
+Yes. It supports hardware triggering and has GPIO for trigger and flash synchronization.
+
+**What is a 1,600 fps camera used for?**
+High-speed motion analysis and equipment debugging on automation lines, pneumatic cylinder stroke testing, vibratory bowl feeders and packaging machinery.
+
+## CD20MP-C Industrial Camera (HKS-CD20MP-C)
+
+URL: https://www.hksvision.com/cd20mp-camera
+
+A compact 20 MP color camera with Sony's 1-inch IMX183 sensor. Bus powered over USB 3.0, with a 128 MB frame buffer and support for every major vision library.
+
+### Specifications
+
+- Sensor: Sony IMX183, 1″ CMOS
+- Resolution: 20 MP (5488 × 3672)
+- Pixel Size: 2.4 × 2.4 μm
+- Color / Depth: Color, Bayer RGB 8-bit / 10-bit
+- Shutter: Rolling shutter
+- Frame Rate: ~19–19.5 fps at full resolution
+- Interface: USB 3.0 (5 Gbps)
+- Power: USB bus power, < 3 W
+- Frame Buffer: 128 MB onboard
+- Trigger Modes: Continuous, software, hardware
+- I/O: Opto-isolated GPIO
+- Lens Mount: C-Mount (CS-Mount optional)
+- Dimensions: 29 × 29 × 32.7 mm, ~75 g
+- Operating Systems: Windows, Linux (x86 & ARM), macOS, Android
+
+### Questions and answers
+
+**Which sensor does the CD20MP-C use?**
+Sony's IMX183, a 1-inch 20 MP CMOS sensor (5488 × 3672) with 2.4 μm pixels and a rolling shutter.
+
+**How fast is the CD20MP-C?**
+About 19–19.5 fps at full 20 MP resolution over USB 3.0 (5 Gbps).
+
+**Does it need a separate power supply?**
+No. It runs on USB bus power at under 3 W and has a 128 MB onboard frame buffer.
+
+**Which software and operating systems are supported?**
+Windows, Linux (x86 and ARM), macOS and Android, with Halcon, VisionPro, LabVIEW and OpenCV, and SDKs for C/C++, C#, Python and Java.
+
+**Which lens mount does it use?**
+C-mount, with CS-mount available as an option. The body is 29 × 29 × 32.7 mm and weighs about 75 g.
+
+## Guides
+
+- [What Is an LED Color Analyzer?](https://www.hksvision.com/what-is-an-led-color-analyzer): What an LED color analyzer (LED colour analyser) does, how it works, what it measures and how to choose one.
+  - What does an LED color analyzer measure? The color and brightness of individual LEDs, reported as CIE 1931 xy and CIE 1976 u′v′ chromaticity, dominant wavelength, correlated color temperature (CCT), RGB, and hue, saturation and intensity (HSI).
+  - What is the difference between an LED color analyzer and a spectrometer? A spectrometer records the full spectrum of one light source at a time and is mainly used in the lab, for example to measure color rendering (CRI). A multi-channel LED color analyzer measures the color and brightness of many LEDs in parallel through fiber-optic probes, which makes it faster and simpler for production testing. See LED analyzer vs spectrometer vs colorimeter.
+  - Where are LED color analyzers used? In electronics production test fixtures, LED luminaire and module manufacturing, automotive lighting, displays and backlit panels, and quality-control and R&D labs.
+  - How many channels does an LED color analyzer need? One channel, with its own fiber probe, for each LED that has to be measured in the same test cycle. The HKS Vision LED Color Analyzer is available with 4, 6, 8, 12, 16 or 20 channels.
+- [How to Measure LED Color and CCT](https://www.hksvision.com/how-to-measure-led-color): Instruments, test conditions, tolerances and common mistakes when measuring LED color and color temperature.
+  - How do you measure the color of an LED? Drive the LED at its normal operating current, let it reach a stable temperature, collect its light with a fiber-optic probe held at a fixed distance and angle, and convert the reading to CIE values such as xy or u′v′, dominant wavelength or CCT. Then compare the result with a limit or a golden sample.
+  - How do you measure LED color temperature (CCT)? Measure the LED's chromaticity, convert it to correlated color temperature, and report Duv as well, because two white LEDs with the same CCT can still look greenish or pinkish. CCT only applies to white light; colored LEDs are described by dominant wavelength.
+  - Why do LED color readings change from one measurement to the next? The usual causes are changes in drive current or LED temperature, a probe that moves or tilts, ambient light, light leaking from neighbouring LEDs, and dirty or chipped fiber ends.
+  - What tolerance should be used for LED color? Limits are normally written as Δu′v′, as MacAdam ellipse steps (SDCM), or as ΔE against a golden sample. Tolerances of 3 MacAdam steps or tighter are common where LEDs are seen side by side.
+- [LED Color Metrics Explained](https://www.hksvision.com/led-color-metrics-explained): CIE xy, u′v′, CCT, Duv, dominant wavelength, HSI, CRI and ΔE: what the numbers on an LED report mean.
+  - What is the difference between CIE xy and u′v′? Both describe a color point without its brightness. CIE 1931 xy is used on LED datasheets and bin definitions; CIE 1976 u′v′ spaces colors more evenly as people see them, so it is preferred for tolerances such as Δu′v′.
+  - What is Duv? The distance of a white light's color point from the blackbody (Planckian) curve. Positive Duv looks greenish and negative Duv looks pinkish. It is reported together with CCT.
+  - What is dominant wavelength? The single wavelength whose hue matches a colored LED's color. It is found by drawing a line from the white point through the LED's color point to the edge of the CIE diagram, and is used for red, amber, green and blue LEDs.
+  - Can CRI be measured on a production line? CRI and TM-30 need the full spectrum, so they are normally measured in the lab with a spectroradiometer. Production testing usually checks chromaticity, dominant wavelength, CCT and intensity on every LED.
+- [LED Analyzer vs Spectrometer vs Colorimeter](https://www.hksvision.com/led-analyzer-vs-spectrometer-vs-colorimeter): How the three instruments differ, what each one measures and which to use in production or in the lab.
+  - Is an LED analyzer a spectrometer? No. A spectrometer records the full spectrum of the light. Most production LED analyzers measure each channel's red, green and blue content with color sensors and calculate the color values from that, which lets them measure many LEDs in parallel. Technically they are multi-channel colorimeters built for LED testing.
+  - Can an LED analyzer measure CRI? No. Color rendering (CRI and TM-30) needs the full spectrum, so it is measured with a spectrometer or spectroradiometer.
+  - Which is best for production LED testing? A multi-channel LED analyzer, because it tests many LEDs in one short cycle and fits inside test fixtures. The HKS Vision LED Color Analyzer tests up to 20 LEDs in under 300 ms.
+  - What is the difference between a spectrometer and a spectroradiometer? A spectroradiometer is a spectrometer that is calibrated to measure absolute quantities, such as irradiance or luminance, as well as the shape of the spectrum.
+  - Can a colorimeter measure colored LEDs accurately? Yes, with care. Filter-based colorimeters, and the color sensors in LED analyzers, can read narrow-band colored LEDs less accurately than white light, because small mismatches between their filters and the CIE color-matching functions matter more. Calibrating against reference LEDs of the same color removes most of that error.

@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=436dbe9d">
+    <link rel="stylesheet" href="/styles.css?v=71e26290">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
@@ -71,6 +71,44 @@
           "url": "https://www.hksvision.com/images/hks-vision-logo.png"
         }
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.hksvision.com/led-color-metrics-explained#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between CIE xy and u′v′?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both describe a color point without its brightness. CIE 1931 xy is used on LED datasheets and bin definitions; CIE 1976 u′v′ spaces colors more evenly as people see them, so it is preferred for tolerances such as Δu′v′."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Duv?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The distance of a white light's color point from the blackbody (Planckian) curve. Positive Duv looks greenish and negative Duv looks pinkish. It is reported together with CCT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is dominant wavelength?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The single wavelength whose hue matches a colored LED's color. It is found by drawing a line from the white point through the LED's color point to the edge of the CIE diagram, and is used for red, amber, green and blue LEDs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can CRI be measured on a production line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CRI and TM-30 need the full spectrum, so they are normally measured in the lab with a spectroradiometer. Production testing usually checks chromaticity, dominant wavelength, CCT and intensity on every LED."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -216,10 +254,34 @@
                         <ul class="aside-links">
                             <li><a href="/what-is-an-led-color-analyzer">What Is an LED Color Analyzer?</a></li>
                             <li><a href="/how-to-measure-led-color">How to Measure LED Color and CCT</a></li>
+                            <li><a href="/led-analyzer-vs-spectrometer-vs-colorimeter">LED Analyzer vs Spectrometer vs Colorimeter</a></li>
                         </ul>
                     </div>
                 </aside>
             </div>
+
+            <section class="faq" aria-labelledby="faq-title">
+                <div class="label">FAQ</div>
+                <h2 class="faq-heading" id="faq-title">Frequently asked questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3 class="faq-q">What is the difference between CIE xy and u′v′?</h3>
+                        <p class="faq-a">Both describe a color point without its brightness. CIE 1931 xy is used on LED datasheets and bin definitions; CIE 1976 u′v′ spaces colors more evenly as people see them, so it is preferred for tolerances such as Δu′v′.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-q">What is Duv?</h3>
+                        <p class="faq-a">The distance of a white light's color point from the blackbody (Planckian) curve. Positive Duv looks greenish and negative Duv looks pinkish. It is reported together with CCT.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-q">What is dominant wavelength?</h3>
+                        <p class="faq-a">The single wavelength whose hue matches a colored LED's color. It is found by drawing a line from the white point through the LED's color point to the edge of the CIE diagram, and is used for red, amber, green and blue LEDs.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-q">Can CRI be measured on a production line?</h3>
+                        <p class="faq-a">CRI and TM-30 need the full spectrum, so they are normally measured in the lab with a spectroradiometer. Production testing usually checks chromaticity, dominant wavelength, CCT and intensity on every LED.</p>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <section class="accent-band" aria-label="Contact us">
