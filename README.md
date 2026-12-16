@@ -21,6 +21,9 @@ hksvision/
 ├── cd20mp-camera.html             (product detail)
 ├── high-speed-camera.html         (product detail)
 ├── technology.html
+├── guides.html                    (LED measurement guides hub)
+├── what-is-an-led-color-analyzer.html, how-to-measure-led-color.html,
+│   led-color-metrics-explained.html (guides)
 ├── about.html
 ├── contact.html                   (Formspree contact form)
 ├── 404.html                       (served for unknown URLs)
@@ -29,6 +32,7 @@ hksvision/
 ├── favicon.ico
 ├── sitemap.xml, robots.txt
 ├── _headers                       (Cloudflare Pages: caching and security headers)
+├── _redirects                     (spelling variants such as /led-analyser → /led-color-analyzer)
 ├── tools/build_pages.py           (generates the pages, 404 and sitemap)
 └── README.md
 ```

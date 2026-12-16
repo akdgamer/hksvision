@@ -20,7 +20,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
 REPO = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT   # where styles.css / main.js live
 SITE = "https://www.hksvision.com/"
 ORG_ID = SITE + "#organization"
-LASTMOD = "2026-12-15"
+LASTMOD = "2026-12-16"
 
 
 def ver(name):
@@ -122,7 +122,7 @@ def head(title, desc, keywords, path, og_image="images/led-analyzer-product.jpeg
 
 
 NAV_ITEMS = [("Home", "index.html"), ("Products", "products.html"), ("Technology", "technology.html"),
-             ("About", "about.html"), ("Contact", "contact.html")]
+             ("Guides", "guides.html"), ("About", "about.html"), ("Contact", "contact.html")]
 
 
 def nav(active):
@@ -163,6 +163,7 @@ FOOTER = f'''    <footer class="footer">
                 <div class="footer-col-title">Company</div>
                 <a class="footer-link" href="about.html">About</a>
                 <a class="footer-link" href="technology.html">Technology</a>
+                <a class="footer-link" href="guides.html">LED Measurement Guides</a>
                 <a class="footer-link" href="contact.html">Contact</a>
             </div>
             <div>
@@ -193,21 +194,50 @@ CTA_BAND = f'''        <section class="accent-band" aria-label="Contact us">
         </section>
 '''
 
+# LED colour measurement guides: (slug, card title, card description)
+GUIDES = [
+    ("what-is-an-led-color-analyzer.html", "What Is an LED Color Analyzer?",
+     "What an LED color analyzer (LED colour analyser) does, how it works, what it measures and how to choose one."),
+    ("how-to-measure-led-color.html", "How to Measure LED Color and CCT",
+     "Instruments, test conditions, tolerances and common mistakes when measuring LED color and color temperature."),
+    ("led-color-metrics-explained.html", "LED Color Metrics Explained",
+     "CIE xy, u′v′, CCT, Duv, dominant wavelength, HSI, CRI and ΔE: what the numbers on an LED report mean."),
+]
+
+
+def guide_cards(indent="                ", skip=None):
+    cards = "\n".join(f'''{indent}    <a class="guide-card" href="{slug}">
+{indent}        <span class="guide-card-title">{t}</span>
+{indent}        <span class="guide-card-desc">{d}</span>
+{indent}        <span class="guide-card-more">Read the guide {ARROW}</span>
+{indent}    </a>''' for slug, t, d in GUIDES if slug != skip)
+    return f'{indent}<div class="guide-grid">\n{cards}\n{indent}</div>'
+
+
 # Product data. Spec values follow the existing site's published specs.
-LED_SPECS = [("Measurement", "CIE 1931/1976 chromaticity"), ("CCT Range", "1000K – 20000K"),
-             ("Accuracy", "±0.1 ΔE*"), ("Wavelength", "380–780 nm"), ("Response Time", "&lt; 1 s"),
-             ("Interface", "USB")]
+LED_SPECS = [("Channels", "2 to 20 fiber-optic channels"), ("Outputs", "CIE xy, u′v′, dominant wavelength, CCT, RGB, HSI"),
+             ("Accuracy", "CIE xy ±0.01"), ("Wavelength", "380–760 nm"), ("Test Time", "20 channels in &lt; 300 ms"),
+             ("Interface", "USB-C and RS232")]
 CAM_SPECS = [("Resolution", "12.3 Megapixel"), ("Mount", "C/CS-Mount"),
              ("Lens Focus", "Adjustable back focus (12.5–22.4 mm)"), ("Optical Range", "450–650 nm"),
              ("Output Formats", "RAW12/10/8, COMP8"), ("Data Outputs", "RGB, HSI, Wavelength, CCT, CIE xy")]
 
-LED_DESC = ("Professional spectral color measurement solution designed for LED luminaire manufacturers, "
-            "quality control labs, and R&amp;D facilities. Delivers fast, accurate CIE color coordinates and photometric data.")
+LED_SPECS_FULL = [("Channels", "2, 3, 4, 6, 8, 12, 16 or 20"),
+                  ("Fiber Optics", "1 mm flexible fiber, 1 m long; fits light guide probes"),
+                  ("Wavelength", "380–760 nm"),
+                  ("Outputs", "CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, CCT, RGB, hue, saturation, intensity"),
+                  ("Accuracy", "CIE xy ±0.01"), ("Intensity", "Relative, 0–99999; repeatability &lt; 3%"),
+                  ("Brightness Range", "LEDs from 0 to 600 lm"), ("Test Time", "20 channels in &lt; 300 ms, in parallel"),
+                  ("Interface", "USB-C and RS232"), ("Power", "USB bus power or 8–24 V external"),
+                  ("Calibration", "User calibration of xy, dominant wavelength and intensity"),
+                  ("Software", "Free debugging tool and reference code"), ("Size", "92 × 54 × 30 mm")]
+LED_DESC = ("A multi-channel LED analyser that tests the color and brightness of up to 20 LEDs at once through 1 mm "
+            "fiber-optic probes, reporting CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.")
 CAM_DESC = ("Professional 12.3 Megapixel industrial camera with adjustable back focus and versatile C/CS mount "
             "compatibility. Engineered for high-precision color analysis and spectral measurement.")
 
 LED_VISUAL = '''<div class="product-visual">
-                        <img src="images/led-analyzer-product.jpeg" alt="HKS Vision LED Color Analyzer for CIE color and CCT measurement" width="1280" height="882">
+                        <img src="images/led-analyzer-product.jpeg" alt="HKS Vision LED Color Analyser with multi-channel fiber-optic probes" width="1280" height="882">
                         <div class="visual-leds" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                     </div>'''
 HS_SPECS_SHORT = [("Sensor", "Sony IMX426 global shutter CMOS"), ("Resolution", "0.5 MP color (816 × 624)"),
@@ -276,9 +306,9 @@ def write(name, html):
 
 
 # ── Home ────────────────────────────────────────────────────────────────────
-home = head("HKS Vision | Industrial Cameras & LED Color Analyzers",
-            "HKS Vision designs machine vision cameras and LED color analyzers in Italy: 12.3MP and 20MP industrial cameras, a 1,600 fps high-speed camera, and CIE color measurement.",
-            "HKS Vision, HKSVision, industrial camera, machine vision camera, high-speed camera, 1600 fps camera, 20MP camera, LED color analyzer, color measurement, Designed in Italy",
+home = head("HKS Vision | LED Color Analyzers & Industrial Cameras",
+            "HKS Vision designs LED colour analysers and machine vision cameras in Italy: multi-channel LED color analyzers, 12.3MP and 20MP cameras and a 1,600 fps high-speed camera.",
+            "HKS Vision, HKSVision, LED color analyzer, LED colour analyser, LED analyser, LED color measurement, industrial camera, machine vision camera, high-speed camera, 20MP camera, Designed in Italy",
             "", ld=jsonld(ORG, WEBSITE)) + nav("Home") + f'''
     <main class="page">
         <section class="hero">
@@ -379,9 +409,9 @@ write("index.html", home)
 
 
 # ── Products ────────────────────────────────────────────────────────────────
-products = head("Machine Vision Cameras & LED Color Analyzers | HKS Vision",
-                "HKS Vision products: the CD12MP-CS 12.3MP and CD20MP-C 20MP industrial cameras, the HS1600 1,600 fps high-speed camera, and the LED Color Analyzer.",
-                "HKS Vision products, machine vision camera, industrial camera, high-speed camera, 1600 fps, 20MP camera, CD12MP-CS, LED color analyzer",
+products = head("LED Color Analyzers & Machine Vision Cameras | HKS Vision",
+                "HKS Vision products: the LED Color Analyzer for CIE color and CCT testing, the CD12MP-CS 12.3MP and CD20MP-C 20MP industrial cameras, and the HS1600 1,600 fps high-speed camera.",
+                "HKS Vision products, LED color analyzer, LED colour analyser, machine vision camera, industrial camera, high-speed camera, 1600 fps, 20MP camera, CD12MP-CS",
                 "products.html", ld=jsonld(
                     {"@type": "ItemList", "name": "HKS Vision products", "itemListElement": [
                         {"@type": "ListItem", "position": i + 1, "url": page_url(u), "name": n} for i, (n, u) in enumerate([
@@ -540,6 +570,12 @@ technology = head("How LED Color Measurement Works | HKS Vision Technology",
                 <div class="perf-grid">
 {perf_html}
                 </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="learn-title">
+                <div class="label">Learn More</div>
+                <h2 class="content-heading" id="learn-title">LED color measurement guides</h2>
+{guide_cards()}
             </section>
         </div>
     </main>
@@ -725,7 +761,7 @@ def faq_html(faqs):
 
 
 def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights_label, highlights, cols,
-                category, faqs):
+                category, faqs, extra="", alt_names=None):
     title, mdesc, keywords, path, image = meta
     url = page_url(path)
     product = {
@@ -735,7 +771,12 @@ def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights
         "description": plain(desc),
         "additionalProperty": [{"@type": "PropertyValue", "name": plain(k), "value": plain(v)} for k, v in spec_rows],
     }
-    ld = jsonld(product, breadcrumb(("Home", ""), ("Products", "products.html"), (name, path)))
+    if alt_names:
+        product["alternateName"] = alt_names
+    faq_ld = {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+        for q, a in faqs]}
+    ld = jsonld(product, faq_ld, breadcrumb(("Home", ""), ("Products", "products.html"), (name, path)))
     return head(title, mdesc, keywords, path, image, og_type="product", ld=ld) + nav("Products") + f'''
     <main class="page">
         <div class="section">
@@ -764,31 +805,126 @@ def detail_page(meta, model_no, name, model, desc, visual, spec_rows, highlights
                 </div>
             </section>
 
-{faq_html(faqs)}        </div>
+{extra}{faq_html(faqs)}        </div>
 
 {CTA_BAND}    </main>
 
 ''' + FOOTER
 
 
+LED_EXTRA = f'''            <section class="content-section" aria-labelledby="overview-title">
+                <div class="label">Overview</div>
+                <h2 class="content-heading" id="overview-title">A multi-channel LED analyser for production testing</h2>
+                <div class="prose">
+                    <p>The HKS Vision LED Color Analyzer, also called an <strong>LED colour analyser</strong> or simply an <strong>LED analyser</strong>, tests the color and brightness of LEDs during production testing. Up to 20 flexible 1 mm fiber-optic probes, one per LED, guide each LED's light to the analyzer, which measures every channel in parallel: all 20 channels in under 300 ms.</p>
+                    <p>For each LED it reports RGB values, hue, saturation and intensity (HSI), dominant wavelength, correlated color temperature (CCT), CIE 1931 xy and CIE 1976 u′v′ chromaticity, which your test system reads over USB-C or RS232. It runs from USB power or an 8–24 V supply, so it fits bench setups and automated test fixtures alike, and comes with a free debugging tool and reference code.</p>
+                </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="measures-title">
+                <div class="label">Measurements</div>
+                <h2 class="content-heading" id="measures-title">What the LED color analyzer measures</h2>
+                <div class="prose">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col">Output</th><th scope="col">What it tells you</th></tr></thead>
+                            <tbody>
+                                <tr><td>CIE 1931 x, y</td><td>The LED's color point, to ±0.01: the standard way LED colors, bins and limits are specified.</td></tr>
+                                <tr><td>CIE 1976 u′, v′</td><td>The color point in a more uniform color space, for color-consistency limits (Δu′v′).</td></tr>
+                                <tr><td>Dominant wavelength</td><td>The hue of a colored LED in nanometres, across 380–760 nm.</td></tr>
+                                <tr><td>CCT</td><td>How warm or cool a white LED looks, in kelvin.</td></tr>
+                                <tr><td>RGB</td><td>The red, green and blue content of the LED's light, used to tell different colored LEDs apart.</td></tr>
+                                <tr><td>Hue and saturation</td><td>The LED's position on a 360° color wheel (red near 0°, green near 120°, blue near 240°) and how pure the color is, from 0% for white to around 95–100% for a solid color.</td></tr>
+                                <tr><td>Intensity</td><td>Relative brightness from 0 to 99999, with under 3% repeatability, to catch missing, dim or wrongly driven LEDs.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Intensity is a relative value for comparing LEDs against each other and against a reference, not an absolute photometric unit. <a href="led-color-metrics-explained.html">LED color metrics explained</a> covers each output in more detail.</p>
+                </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="how-title">
+                <div class="label">How It Works</div>
+                <h2 class="content-heading" id="how-title">From LED to pass/fail in under 300 ms</h2>
+                <div class="prose">
+                    <ol>
+                        <li><strong>Fit the probes.</strong> A 1 mm fiber-optic cable, or a light guide probe on the end of one, is fixed over each LED in your test fixture.</li>
+                        <li><strong>Measure in parallel.</strong> The analyzer measures every channel at the same time; a 20-channel unit finishes in under 300 ms.</li>
+                        <li><strong>Read the results.</strong> Your test system reads RGB, HSI, dominant wavelength, CCT, xy and u′v′ for each channel over USB-C or RS232.</li>
+                        <li><strong>Decide.</strong> The test system compares each reading with limits taken from known-good LEDs and passes or fails the board.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="reliable-title">
+                <div class="label">Best Practice</div>
+                <h2 class="content-heading" id="reliable-title">Getting repeatable readings</h2>
+                <div class="prose">
+                    <p>Brightness readings in particular depend on how the light reaches the fiber. For consistent results, keep these the same from one board to the next:</p>
+                    <ul>
+                        <li>The position of the fiber relative to the LED, and its offset from the LED's optical center.</li>
+                        <li>The gap between the end of the fiber or light guide and the LED.</li>
+                        <li>The fiber end: cut square at 90° and kept clean.</li>
+                        <li>Whether the LED is steady or flashing when it is measured.</li>
+                        <li>Light from neighbouring LEDs and the room.</li>
+                        <li>The type of light guide probe in use.</li>
+                    </ul>
+                    <p>The analyzer supports user calibration of xy coordinates, dominant wavelength and intensity, so you can calibrate it against your own reference LEDs. More advice is in <a href="how-to-measure-led-color.html">how to measure LED color and CCT</a>.</p>
+                </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="apps-title">
+                <div class="label">Applications</div>
+                <h2 class="content-heading" id="apps-title">Who uses an LED colour analyser</h2>
+                <div class="prose">
+                    <ul>
+                        <li><strong>Electronics production test</strong>: checking that the LEDs on assembled boards are fitted, lit and the right color, inside automated test fixtures.</li>
+                        <li><strong>LED luminaire and module manufacturers</strong>: confirming color point, CCT and brightness before products ship.</li>
+                        <li><strong>Quality control labs</strong>: incoming inspection of LED batches and checking that parts match their bin.</li>
+                        <li><strong>R&amp;D teams</strong>: comparing LEDs, drivers and light guides during development.</li>
+                    </ul>
+                    <p>New to LED testing? Start with <a href="what-is-an-led-color-analyzer.html">what an LED color analyzer is</a>.</p>
+                </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="guides-title">
+                <div class="label">Guides</div>
+                <h2 class="content-heading" id="guides-title">LED color measurement guides</h2>
+{guide_cards()}
+            </section>
+
+'''
+
 write("led-color-analyzer.html", detail_page(
-    ("LED Color Analyzer for CIE Color & CCT Measurement | HKS Vision",
-     "The HKS Vision LED Color Analyzer measures CIE 1931/1976 chromaticity, CCT from 1000K to 20000K and 380–780 nm spectra with ±0.1 ΔE* accuracy. Designed in Italy.",
-     "LED color analyzer, color measurement, spectral analysis, HKS Vision, color testing equipment, Designed in Italy, industrial color sensor",
+    ("LED Color Analyzer & LED Colour Analyser | HKS Vision",
+     "HKS Vision LED colour analyser: tests up to 20 LEDs in parallel through fiber optics, reporting CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.",
+     "LED color analyzer, LED colour analyser, LED analyser, LED analyzer, LED color analyser, LED tester, LED color tester, multi-channel LED analyzer, fiber optic LED analyzer, LED HSI, dominant wavelength, HKS Vision",
      "led-color-analyzer.html", "images/led-analyzer-product.jpeg"),
-    "01", "LED Color Analyzer", "HKS-LCA SERIES", LED_DESC, LED_VISUAL.replace("\n                    ", "\n                "), LED_SPECS,
+    "01", "LED Color Analyzer", "HKS-LCA SERIES", LED_DESC, LED_VISUAL.replace("\n                    ", "\n                "), LED_SPECS_FULL,
     "Features",
-    [(ICON_CHIP, "High-Precision Sensors", "Industry-leading accuracy with advanced spectral sensors for precise color measurement across the entire visible spectrum."),
-     (ICON_BOLT, "Real-Time Analysis", "Instant color analysis with sub-second response time, perfect for production environments and quality control."),
-     (ICON_SCREEN, "Smart Software", "Intuitive interface with advanced analytics, data logging, and comprehensive reporting capabilities."),
-     (ICON_NETWORK, "Industry Integration", "Seamless integration with existing systems through standard protocols and comprehensive API support.")],
+    [(ICON_CHIP, "Up to 20 Channels", "Models with 2, 3, 4, 6, 8, 12, 16 or 20 fiber-optic channels, with good consistency between channels."),
+     (ICON_BOLT, "Parallel Testing", "Every channel is measured at once: 20 LEDs in under 300 ms, so LED tests add almost nothing to cycle time."),
+     (ICON_NETWORK, "USB-C &amp; RS232", "Connects to any test system over USB-C or RS232, powered over USB or from an 8–24 V supply."),
+     (ICON_SCREEN, "Calibration &amp; Tools", "User calibration of xy, dominant wavelength and intensity, plus a free debugging tool and reference code.")],
     " cols-4", "LED color measurement instrument", [
+        ("What is an LED color analyzer?",
+         "An instrument that measures the color and brightness of individual LEDs and reports them as standard values such as CIE xy chromaticity, dominant wavelength and CCT. Manufacturers use it to check that every LED is fitted, lit and the right color."),
+        ("Is an LED colour analyser the same as an LED color analyzer?",
+         "Yes. “LED colour analyser” is the British spelling, used in the UK, Europe and India, and “LED color analyzer” the American one. Both, like “LED analyser”, describe the same kind of instrument."),
         ("What does the HKS Vision LED Color Analyzer measure?",
-         "CIE 1931 and CIE 1976 chromaticity coordinates and correlated color temperature (CCT) from 1000K to 20000K, across the 380–780 nm visible range."),
-        ("How accurate is it?", "Color accuracy is ±0.1 ΔE*, with a response time under one second, so it can be used directly on production lines."),
-        ("How does it connect to a PC?", "The analyzer connects over USB and outputs calibrated results in real time."),
-        ("Who is it for?", "LED luminaire manufacturers, quality control labs and R&amp;D teams that need fast, repeatable color and photometric data."),
-    ]))
+         "For each LED: RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′, for LEDs from 380 to 760 nm."),
+        ("How many LEDs can it test at once?",
+         "Models have 2, 3, 4, 6, 8, 12, 16 or 20 channels, one LED per channel. All channels are measured in parallel, and a 20-channel unit tests all 20 LEDs in under 300 ms."),
+        ("How accurate is it?",
+         "CIE xy accuracy is ±0.01 and intensity repeatability is better than 3%. Intensity is a relative value from 0 to 99999 for comparing LEDs, not an absolute photometric unit. You can calibrate xy, dominant wavelength and intensity against your own reference LEDs."),
+        ("How does it connect to a test system?",
+         "Over USB-C or RS232. It can be powered over USB or from an 8–24 V external supply, and comes with a free debugging tool and reference code."),
+        ("Which fibers and probes does it use?",
+         "Flexible 1 mm fiber-optic cables, 1 m long, one per channel. It can be adapted to various light guide probes, which are not included."),
+        ("How do I get a price or datasheet?",
+         "Email info@hksvision.com or use the contact form, with your application and the number of LEDs you need to test. We respond within one business day."),
+    ], extra=LED_EXTRA,
+    alt_names=["LED Colour Analyser", "LED Color Analyser", "LED Analyzer", "LED Analyser"]))
 
 write("cd12mp-cs-camera.html", detail_page(
     ("CD12MP-CS 12.3MP C/CS-Mount Industrial Camera | HKS Vision",
@@ -848,6 +984,308 @@ write("cd20mp-camera.html", detail_page(
     ]))
 
 
+# ── LED colour measurement guides ───────────────────────────────────────────
+GUIDE_PUBLISHED = "2026-12-16"
+
+
+def guide_page(slug, title, mdesc, keywords, h1, intro, body):
+    url = page_url(slug)
+    article = {
+        "@type": "TechArticle", "@id": url + "#article", "headline": plain(h1), "description": mdesc,
+        "url": url, "mainEntityOfPage": url, "inLanguage": "en",
+        "image": SITE + "images/led-analyzer-product.jpeg",
+        "datePublished": GUIDE_PUBLISHED, "dateModified": LASTMOD,
+        "author": {"@type": "Organization", "@id": ORG_ID, "name": "HKS Vision", "url": SITE},
+        "publisher": {"@type": "Organization", "@id": ORG_ID, "name": "HKS Vision", "url": SITE,
+                      "logo": {"@type": "ImageObject", "url": SITE + "images/hks-vision-logo.png"}},
+    }
+    more = "\n".join(f'                            <li><a href="{g}">{t}</a></li>'
+                     for g, t, _ in GUIDES if g != slug)
+    ld = jsonld(article, breadcrumb(("Home", ""), ("Guides", "guides.html"), (plain(h1), slug)))
+    write(slug, head(title, mdesc, keywords, slug, og_type="article", ld=ld) + nav("Guides") + f'''
+    <main class="page">
+        <div class="section">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="guides.html">Guides</a><span aria-hidden="true">/</span><span aria-current="page">{h1}</span>
+            </nav>
+
+            <header class="section-header">
+                <div class="label">Guide</div>
+                <h1 class="section-title">{h1}</h1>
+                <p class="section-intro">{intro}</p>
+                <p class="guide-meta label-dim">HKS Vision · Updated 16 December 2026</p>
+            </header>
+
+            <div class="guide-layout">
+                <article class="prose">
+{body}
+                </article>
+
+                <aside class="guide-aside" aria-label="Related">
+                    <div class="aside-card">
+                        <img src="images/led-analyzer-product.jpeg" alt="HKS Vision LED Color Analyser with multi-channel fiber-optic probes" width="1280" height="882" loading="lazy" decoding="async">
+                        <div class="aside-title">HKS Vision LED Color Analyzer</div>
+                        <p class="aside-text">Multi-channel LED colour analyser: up to 20 fiber-optic channels, CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.</p>
+                        <a class="btn-primary" href="led-color-analyzer.html">View Product {ARROW}</a>
+                    </div>
+                    <div class="aside-card">
+                        <div class="aside-title">More guides</div>
+                        <ul class="aside-links">
+{more}
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+{CTA_BAND}    </main>
+
+''' + FOOTER)
+
+
+guide_page(
+    "what-is-an-led-color-analyzer.html",
+    "What Is an LED Color Analyzer? A Practical Guide | HKS Vision",
+    "What an LED color analyzer (LED colour analyser) is, how it measures LED color, what it reports, where it is used and how to choose one.",
+    "what is an LED color analyzer, LED colour analyser, LED analyser, LED analyzer, LED color tester, LED color measurement, fiber optic LED analyzer",
+    "What Is an LED Color Analyzer?",
+    "How LED color analyzers work, what they measure, where they are used and what to look for when choosing one.",
+    '''                    <p>An <strong>LED color analyzer</strong> (spelled <em>LED colour analyser</em> in British English, and often shortened to <em>LED analyser</em>) is an instrument that measures the color, and usually the brightness, of light from individual LEDs. It reports the result as standard colorimetric values, such as CIE chromaticity coordinates and correlated color temperature, so a manufacturer can tell objectively whether each LED is the right color.</p>
+
+                    <h2>Why LED color has to be measured</h2>
+                    <p>Two LEDs with the same part number are rarely identical. Small differences in the semiconductor and, for white LEDs, in the phosphor coating mean that LEDs leave the factory with a spread of colors. LED makers sort them into <em>bins</em>, but each bin still has a tolerance, and the color also shifts with drive current and temperature.</p>
+                    <p>The eye is good at noticing two LEDs that look different side by side, and poor at judging whether a single LED is within specification. A greenish white LED in a luminaire, a wrong-color indicator on a control panel or a mismatched segment in a light strip is obvious to a customer, but hard to catch reliably by eye on a production line. An LED color analyzer replaces that judgement with a number and a pass/fail limit.</p>
+
+                    <h2>How an LED color analyzer works</h2>
+                    <ol>
+                        <li><strong>Light collection.</strong> A probe, usually an optical fiber, is positioned over each LED to pick up its light while excluding light from neighbouring LEDs and the room. Multi-channel analyzers have several fibers, so many LEDs on one board can be measured at once.</li>
+                        <li><strong>Sensing.</strong> Production LED analyzers usually measure each channel's red, green and blue content with color sensors, which is fast and compact enough to measure many channels in parallel. Laboratory spectrometers instead spread the light into its full spectrum with a diffraction grating, which is slower but needed for metrics such as color rendering.</li>
+                        <li><strong>Calculation.</strong> The readings are converted to CIE XYZ tristimulus values, and from those to chromaticity coordinates (x, y and u′, v′), dominant wavelength, correlated color temperature, and hue, saturation and intensity (HSI).</li>
+                        <li><strong>Decision.</strong> Results are compared with limits or with a golden sample, and the analyzer or its software reports pass or fail to the operator or the test system.</li>
+                    </ol>
+
+                    <h2>What an LED color analyzer measures</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col">Measurement</th><th scope="col">What it describes</th><th scope="col">Typical use</th></tr></thead>
+                            <tbody>
+                                <tr><td>CIE 1931 x, y</td><td>The LED's color point</td><td>Datasheets, binning, color limits</td></tr>
+                                <tr><td>CIE 1976 u′, v′</td><td>The color point in a more uniform color space</td><td>Color-consistency limits (Δu′v′)</td></tr>
+                                <tr><td>CCT (K)</td><td>How warm or cool white light looks</td><td>White LEDs and luminaires</td></tr>
+                                <tr><td>Duv</td><td>Distance above or below the blackbody curve</td><td>Green or pink tint in white LEDs</td></tr>
+                                <tr><td>Dominant wavelength (nm)</td><td>The hue of a colored LED</td><td>Red, amber, green and blue LEDs</td></tr>
+                                <tr><td>Hue and saturation</td><td>Position on the color wheel, and color purity</td><td>Telling LED colors apart quickly</td></tr>
+                                <tr><td>Intensity</td><td>How bright the LED is</td><td>Missing, dim or wrongly driven LEDs</td></tr>
+                                <tr><td>CRI, TM-30 Rf/Rg</td><td>How well white light renders colors</td><td>Lighting quality</td></tr>
+                                <tr><td>ΔE</td><td>Difference from a reference color</td><td>Matching a golden sample</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Each of these is explained in <a href="led-color-metrics-explained.html">LED color metrics explained</a>.</p>
+
+                    <h2>Types of LED color measurement instruments</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col">Instrument</th><th scope="col">Best for</th><th scope="col">Trade-off</th></tr></thead>
+                            <tbody>
+                                <tr><td>Multi-channel fiber-optic LED analyzer</td><td>Testing the color and brightness of many individual LEDs in parallel, in production</td><td>Brightness is relative, for comparing LEDs; not a lab photometer</td></tr>
+                                <tr><td>Spectroradiometer or spectrometer</td><td>Laboratory characterisation at the highest accuracy</td><td>Usually one point at a time; slower and more expensive</td></tr>
+                                <tr><td>Integrating sphere system</td><td>Total luminous flux and color of a whole LED or lamp</td><td>Bulky; the light source must be placed in or at the sphere</td></tr>
+                                                                <tr><td>Imaging colorimeter or color camera</td><td>Uniformity across a display, or many LEDs in one image</td><td>Needs careful calibration; less spectral accuracy</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Where LED color analyzers are used</h2>
+                    <ul>
+                        <li><strong>LED luminaire and module manufacturing</strong>, to confirm color point and CCT before products ship.</li>
+                        <li><strong>Electronics assembly</strong>, where fiber probes in a test fixture check that indicator and backlight LEDs on a circuit board are fitted, working and the right color.</li>
+                        <li><strong>Automotive lighting</strong>, where interior, dashboard and signal lights have to match across a vehicle.</li>
+                        <li><strong>Displays and backlit panels</strong>, such as keypads, appliance controls and signage.</li>
+                        <li><strong>Quality control and R&amp;D labs</strong>, for incoming inspection of LED batches and characterisation of new designs.</li>
+                    </ul>
+
+                    <h2>How to choose an LED color analyzer</h2>
+                    <ul>
+                        <li><strong>Production or laboratory.</strong> For pass/fail testing of many LEDs, a multi-channel analyzer is faster and simpler; for full spectra and color rendering, use a spectrometer.</li>
+                        <li><strong>Number of channels.</strong> Match the number of fiber probes to the LEDs you need to test in one cycle.</li>
+                        <li><strong>Accuracy and repeatability.</strong> In production, repeatability and consistency between channels matter most, because limits are usually set against known-good LEDs.</li>
+                        <li><strong>Speed.</strong> Measurement time adds directly to cycle time on a production line.</li>
+                        <li><strong>Outputs.</strong> Check that it reports what your specifications use: xy or u′v′, dominant wavelength, CCT, hue and saturation, intensity.</li>
+                        <li><strong>Integration.</strong> Standard interfaces such as USB and RS232, plus example code, make it easier to add to an existing test system.</li>
+                        <li><strong>Calibration.</strong> Being able to calibrate against your own reference LEDs keeps readings consistent between fixtures and over time.</li>
+                    </ul>
+
+                    <h2>The HKS Vision LED Color Analyzer</h2>
+                    <p>The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> is a multi-channel LED colour analyser with 2 to 20 fiber-optic channels. It reports CIE 1931 xy (±0.01), CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for every LED, tests 20 channels in parallel in under 300 ms, and connects over USB-C or RS232. <a href="contact.html">Contact us</a> for a datasheet or a quotation.</p>''')
+
+
+guide_page(
+    "how-to-measure-led-color.html",
+    "How to Measure LED Color and CCT | HKS Vision Guide",
+    "How to measure LED color and color temperature (CCT) accurately: choosing an instrument, controlling test conditions, setting tolerances and avoiding common mistakes.",
+    "how to measure LED color, LED color measurement, measure LED CCT, LED color temperature measurement, LED color testing, LED colour analyser, LED binning",
+    "How to Measure LED Color and CCT",
+    "A practical guide to repeatable LED color measurement in the lab and on the production line: instruments, test conditions, tolerances and common mistakes.",
+    '''                    <p>Measuring LED color is simple in principle: collect the light, convert it to standard CIE values and compare the result with a limit. In practice the result depends as much on how the LED is driven and how its light is collected as on the instrument. These are the steps that make LED color measurements repeatable.</p>
+
+                    <h2>1. Decide what you need to measure</h2>
+                    <ul>
+                        <li><strong>White LEDs:</strong> chromaticity (x, y or u′, v′), CCT and Duv, plus CRI or TM-30 Rf/Rg where light quality matters.</li>
+                        <li><strong>Colored LEDs</strong> (red, amber, green, blue): chromaticity and dominant wavelength. CCT does not apply to saturated colors.</li>
+                        <li><strong>Indicator and backlight LEDs on circuit boards:</strong> usually a color check plus relative intensity, to catch wrong, missing, reversed or dim parts.</li>
+                    </ul>
+
+                    <h2>2. Choose the instrument</h2>
+                    <p>For one LED at a time in a lab, a spectrometer or spectroradiometer gives the most detail, including full spectra and color rendering. For many LEDs on a production line, a multi-channel fiber-optic <a href="what-is-an-led-color-analyzer.html">LED color analyzer</a> measures them all in one cycle. For the total light output of a lamp, use an integrating sphere.</p>
+
+                    <h2>3. Control the test conditions</h2>
+                    <ul>
+                        <li><strong>Drive current.</strong> LED color and brightness change with current. Measure at the current the LED runs at in the finished product, from a stable supply.</li>
+                        <li><strong>Temperature.</strong> As the LED junction warms up, its output drops and its color shifts. Measure at a fixed time after switch-on, or wait until readings are stable, and do the same every time.</li>
+                        <li><strong>Probe position.</strong> Keep the fiber centred on the LED's optical axis, at a fixed gap and angle. Many white LEDs look slightly yellower at wide angles, and brightness drops quickly off-centre, so a probe that moves will read differently.</li>
+                        <li><strong>Fiber condition.</strong> Cut fiber ends square at 90° and keep them clean; a chipped or dirty end loses light.</li>
+                        <li><strong>Steady or flashing.</strong> Measure LEDs in the state they will be checked in, and make sure flashing or dimmed (PWM) LEDs are on for the whole measurement.</li>
+                        <li><strong>Ambient light.</strong> Shield the probe or the fixture so room lighting doesn't add to the reading, and check the reading with the LEDs switched off.</li>
+                        <li><strong>Neighbouring LEDs.</strong> On densely populated boards, make sure each probe sees only its own LED.</li>
+                    </ul>
+
+                    <h2>4. Measure CCT correctly</h2>
+                    <p>Correlated color temperature is the temperature of the blackbody (Planckian) radiator whose color is closest to the LED's. It only makes sense for light close to white, so report it together with <strong>Duv</strong>, the distance from the blackbody curve: two LEDs with the same CCT can look clearly different if one is greener (positive Duv) and the other pinker (negative Duv). ANSI C78.377 defines the nominal CCT categories used for white LEDs, such as 2700K, 3000K, 3500K, 4000K, 5000K and 6500K.</p>
+
+                    <h2>5. Set limits that match what people see</h2>
+                    <p>LED color limits are usually written in one of three ways:</p>
+                    <ul>
+                        <li><strong>Δu′v′</strong>, the straight-line distance between two color points on the CIE 1976 diagram.</li>
+                        <li><strong>MacAdam ellipse steps (SDCM)</strong>. Tolerances of 3 steps or tighter are common where LEDs are seen side by side.</li>
+                        <li><strong>ΔE</strong> against a golden sample, which is convenient when matching a reference part.</li>
+                    </ul>
+                    <p>The <a href="led-color-metrics-explained.html">LED color metrics guide</a> explains each of these.</p>
+
+                    <h2>6. Verify and keep records</h2>
+                    <p>Calibrate the analyzer against known-good reference LEDs, check the setup with a golden sample at the start of each shift, and save every result. Trends in color point or intensity often reveal a change in LED batch, soldering or drive circuit before parts start to fail.</p>
+
+                    <h2>Common mistakes</h2>
+                    <ul>
+                        <li>Measuring before the LED has reached a stable temperature.</li>
+                        <li>Accepting white LEDs on CCT alone, without a Duv or Δu′v′ limit.</li>
+                        <li>Quoting CCT for colored LEDs instead of dominant wavelength.</li>
+                        <li>Letting the probe distance or angle vary from part to part.</li>
+                        <li>Ignoring ambient light or light leaking from neighbouring LEDs.</li>
+                        <li>Comparing results from instruments that use different color spaces without converting them first.</li>
+                    </ul>
+
+                    <h2>Measuring LED color with HKS Vision</h2>
+                    <p>The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> measures up to 20 LEDs in parallel through 1 mm fiber-optic probes, in under 300 ms, and reports CIE xy and u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232. It supports user calibration against your own reference LEDs.</p>''')
+
+
+guide_page(
+    "led-color-metrics-explained.html",
+    "LED Color Metrics: CIE xy, u′v′, CCT, Duv, CRI, ΔE | HKS Vision",
+    "What LED color measurements mean: CIE xy, u′v′, CCT, Duv, dominant wavelength, RGB and HSI, CRI, TM-30, ΔE and MacAdam ellipses, with formulas and when to use each.",
+    "CIE 1931 xy, CIE 1976 u'v', CCT, Duv, dominant wavelength, LED hue saturation intensity, HSI, RGB, CRI, TM-30, delta E, MacAdam ellipse, SDCM, LED color metrics",
+    "LED Color Metrics Explained",
+    "What the numbers on an LED datasheet or analyzer report mean: chromaticity, color temperature, Duv, dominant wavelength, hue, saturation and intensity, color rendering and color difference.",
+    '''                    <p>LED specifications and test reports use a handful of standard measures of color, most of them defined by the CIE (International Commission on Illumination). This guide explains what each one means and when to use it.</p>
+
+                    <h2>CIE 1931 XYZ and xy chromaticity</h2>
+                    <p>The CIE 1931 system describes any color with three <strong>tristimulus values</strong>, X, Y and Z, calculated by weighting the light's spectrum with three standard color-matching functions that model the average human eye. Y is the luminance, the brightness of the light.</p>
+                    <p>Removing brightness leaves the <strong>chromaticity coordinates</strong>:</p>
+                    <p class="formula">x = X / (X + Y + Z)&emsp;&emsp;y = Y / (X + Y + Z)</p>
+                    <p>Every color can be plotted as a point (x, y) on the CIE 1931 chromaticity diagram. LED datasheets and bin definitions are most often given in x and y.</p>
+
+                    <h2>CIE 1976 u′v′</h2>
+                    <p>Equal distances on the xy diagram don't look equally different: the diagram is stretched in the green region. The CIE 1976 u′v′ diagram corrects much of this, so it is used for color tolerances. It is calculated from x and y:</p>
+                    <p class="formula">u′ = 4x / (−2x + 12y + 3)&emsp;&emsp;v′ = 9y / (−2x + 12y + 3)</p>
+                    <p>The difference between two colors is then given as <strong>Δu′v′</strong>, the straight-line distance between their two points.</p>
+
+                    <h2>Correlated color temperature (CCT)</h2>
+                    <p>A blackbody radiator changes color as it heats up, from red through orange and white to bluish white. Its colors trace a curve on the chromaticity diagram called the <strong>Planckian locus</strong>. The CCT of a white LED is the temperature, in kelvin, of the point on that curve closest to the LED's color, measured on the CIE 1960 uv diagram.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col">CCT</th><th scope="col">Appearance</th><th scope="col">Typical use</th></tr></thead>
+                            <tbody>
+                                <tr><td>2700–3000K</td><td>Warm white</td><td>Homes, hospitality</td></tr>
+                                <tr><td>3500–4500K</td><td>Neutral white</td><td>Offices, retail</td></tr>
+                                <tr><td>5000–6500K</td><td>Cool white, daylight</td><td>Industry, inspection, outdoor</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Duv</h2>
+                    <p>Many different colors share the same CCT, so CCT alone doesn't pin down a white LED's color. <strong>Duv</strong> is the distance from the Planckian locus: positive values lie above the curve and look greenish, negative values lie below it and look pinkish. White LEDs for general lighting are usually specified close to zero.</p>
+
+                    <h2>Dominant wavelength and purity</h2>
+                    <p>Colored LEDs are usually described by <strong>dominant wavelength</strong>. Draw a line from the white point through the LED's color point to the edge of the chromaticity diagram; the wavelength where it meets the edge is the dominant wavelength. It matches the hue the eye sees, which is why it is used for red, amber, green and blue LEDs rather than peak wavelength. <strong>Purity</strong> says how close the color is to that pure spectral color.</p>
+
+                    <h2>RGB, hue, saturation and intensity (HSI)</h2>
+                    <p>Production LED analyzers often describe color the way a color sensor sees it: as the light's <strong>red, green and blue (RGB)</strong> content. Those three values are easier to compare when converted to <strong>HSI</strong>:</p>
+                    <ul>
+                        <li><strong>Hue</strong> is the color's position on a 360° color wheel, in degrees: red is near 0°, green near 120° and blue near 240°. It is a quick way to tell a red LED from an amber or green one.</li>
+                        <li><strong>Saturation</strong> is how pure the color is. White sits at the center of the wheel, at 0%; solid colors such as red, green and blue sit near the edge, at around 95–100%. The whiter an LED, the lower its saturation.</li>
+                        <li><strong>Intensity</strong> is the LED's brightness as a relative number. It is ideal for spotting missing, dim or wrongly driven LEDs by comparison with known-good parts, but it is not an absolute photometric unit such as candela or lumen.</li>
+                    </ul>
+                    <p>Because HSI values are relative, limits are normally set by measuring a number of known-good LEDs of each color and recording their range.</p>
+
+                    <h2>Color rendering: CRI and TM-30 (Rf, Rg)</h2>
+                    <p>The <strong>Color Rendering Index (CRI, Ra)</strong> describes how naturally a white light shows the colors of objects compared with a reference source of the same CCT. Ra is the average score for eight pastel test colors, with 100 the maximum. None of the eight is a strong red, so specifications often also quote <strong>R9</strong>, the score for saturated red, which many LEDs render poorly.</p>
+                    <p><strong>IES TM-30</strong> is a newer method based on 99 color samples. It gives a <strong>fidelity index, Rf</strong> (0–100, similar in meaning to CRI), and a <strong>gamut index, Rg</strong>: around 100 means colors look about as saturated as under the reference source, above 100 more saturated, below 100 more muted.</p>
+
+                    <h2>Color difference: ΔE</h2>
+                    <p><strong>ΔE</strong> expresses how different two colors look as a single number, usually in the CIELAB color space, where ΔE*ab is the distance between the two colors' L*, a* and b* values. Differences below about 1 are generally not visible. In LED testing, ΔE is a convenient way to compare each part with a golden sample.</p>
+
+                    <h2>MacAdam ellipses and SDCM</h2>
+                    <p>A <strong>MacAdam ellipse</strong> is the region around a color point within which people can't reliably see a difference. Its size is given in steps, also called <strong>SDCM</strong> (standard deviation of color matching). Colors within a 1-step ellipse are practically indistinguishable, and LED makers commonly quote color consistency as 2-, 3- or 5-step: the smaller the number, the more closely the LEDs match.</p>
+
+                    <h2>Which metric to use</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col">Question</th><th scope="col">Metric</th></tr></thead>
+                            <tbody>
+                                <tr><td>Is this white LED the right color?</td><td>x, y or u′, v′, with a Δu′v′ or MacAdam limit</td></tr>
+                                <tr><td>How warm or cool is it?</td><td>CCT, together with Duv</td></tr>
+                                <tr><td>Is this colored LED the right hue?</td><td>Dominant wavelength</td></tr>
+                                <tr><td>Does it render colors well?</td><td>CRI (Ra and R9) or TM-30 Rf/Rg</td></tr>
+                                <tr><td>Is this LED the right color, quickly?</td><td>Hue and saturation</td></tr>
+                                <tr><td>Is it fitted and bright enough?</td><td>Relative intensity</td></tr>
+                                <tr><td>Does it match the reference part?</td><td>ΔE or Δu′v′</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Measuring these values</h2>
+                    <p>Chromaticity, dominant wavelength, CCT and HSI can be measured quickly on every LED in production. Color rendering (CRI and TM-30) needs the full spectrum and is normally measured in the lab with a spectroradiometer. The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> reports CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for up to 20 LEDs at once. For test setup advice, see <a href="how-to-measure-led-color.html">how to measure LED color and CCT</a>.</p>''')
+
+
+# Guides hub
+write("guides.html", head(
+    "LED Color Measurement Guides | HKS Vision",
+    "Practical guides to LED color measurement: what an LED color analyzer is, how to measure LED color and CCT, and what CIE xy, u′v′, CCT, Duv, CRI and ΔE mean.",
+    "LED color measurement guide, LED colour analyser, LED color analyzer, measure LED CCT, CIE chromaticity, LED testing",
+    "guides.html", ld=jsonld(
+        {"@type": "CollectionPage", "@id": page_url("guides.html") + "#page", "name": "LED Color Measurement Guides",
+         "url": page_url("guides.html"), "publisher": {"@id": ORG_ID},
+         "hasPart": [{"@type": "TechArticle", "headline": t, "url": page_url(g)} for g, t, _ in GUIDES]},
+        breadcrumb(("Home", ""), ("Guides", "guides.html")))) + nav("Guides") + f'''
+    <main class="page">
+        <div class="section">
+            <header class="section-header">
+                <div class="label">Guides</div>
+                <h1 class="section-title">LED Color<br>Measurement Guides</h1>
+                <p class="section-intro">Practical, vendor-neutral explanations of how LED color is measured and specified, from the team behind the HKS Vision LED Color Analyzer.</p>
+            </header>
+{guide_cards("            ")}
+            <div class="product-actions guide-hub-actions">
+                <a class="btn-primary" href="led-color-analyzer.html">LED Color Analyzer {ARROW}</a>
+                <a class="btn-outline" href="contact.html">Request a Datasheet</a>
+            </div>
+        </div>
+
+{CTA_BAND}    </main>
+
+''' + FOOTER)
+
+
 # ── 404 (Cloudflare Pages serves this with a 404 status for unknown URLs) ──────
 write("404.html", head("Page Not Found | HKS Vision", "The page you were looking for does not exist.",
                        "", "404.html", robots="noindex, follow") + nav("") + f'''
@@ -879,6 +1317,10 @@ SITEMAP = [
     ("cd20mp-camera.html", "0.9", "monthly", ["images/cd20mp-camera.jpg"]),
     ("high-speed-camera.html", "0.9", "monthly", ["images/high-speed-camera.jpg"]),
     ("technology.html", "0.7", "monthly", []),
+    ("guides.html", "0.7", "monthly", []),
+    ("what-is-an-led-color-analyzer.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
+    ("how-to-measure-led-color.html", "0.8", "monthly", []),
+    ("led-color-metrics-explained.html", "0.8", "monthly", []),
     ("about.html", "0.6", "monthly", []),
     ("contact.html", "0.6", "yearly", []),
 ]

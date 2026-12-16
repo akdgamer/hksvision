@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>LED Color Metrics: CIE xy, u′v′, CCT, Duv, CRI, ΔE | HKS Vision</title>
+    <meta name="description" content="What LED color measurements mean: CIE xy, u′v′, CCT, Duv, dominant wavelength, RGB and HSI, CRI, TM-30, ΔE and MacAdam ellipses, with formulas and when to use each.">
+    <meta name="keywords" content="CIE 1931 xy, CIE 1976 u'v', CCT, Duv, dominant wavelength, LED hue saturation intensity, HSI, RGB, CRI, TM-30, delta E, MacAdam ellipse, SDCM, LED color metrics">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:site_name" content="HKS Vision">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="LED Color Metrics: CIE xy, u′v′, CCT, Duv, CRI, ΔE | HKS Vision">
+    <meta property="og:description" content="What LED color measurements mean: CIE xy, u′v′, CCT, Duv, dominant wavelength, RGB and HSI, CRI, TM-30, ΔE and MacAdam ellipses, with formulas and when to use each.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.hksvision.com/led-color-metrics-explained">
+    <meta property="og:image" content="https://www.hksvision.com/images/led-analyzer-product.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LED Color Metrics: CIE xy, u′v′, CCT, Duv, CRI, ΔE | HKS Vision">
+    <meta name="twitter:description" content="What LED color measurements mean: CIE xy, u′v′, CCT, Duv, dominant wavelength, RGB and HSI, CRI, TM-30, ΔE and MacAdam ellipses, with formulas and when to use each.">
+    <meta name="twitter:image" content="https://www.hksvision.com/images/led-analyzer-product.jpeg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.hksvision.com/led-color-metrics-explained">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=730c3574">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#080808">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="qfSq9VXidlqEUKSuDQrUewm8gAPwl-ew5H_DX4gD2oU" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://www.hksvision.com/led-color-metrics-explained#article",
+      "headline": "LED Color Metrics Explained",
+      "description": "What LED color measurements mean: CIE xy, u′v′, CCT, Duv, dominant wavelength, RGB and HSI, CRI, TM-30, ΔE and MacAdam ellipses, with formulas and when to use each.",
+      "url": "https://www.hksvision.com/led-color-metrics-explained",
+      "mainEntityOfPage": "https://www.hksvision.com/led-color-metrics-explained",
+      "inLanguage": "en",
+      "image": "https://www.hksvision.com/images/led-analyzer-product.jpeg",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://www.hksvision.com/#organization",
+        "name": "HKS Vision",
+        "url": "https://www.hksvision.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.hksvision.com/#organization",
+        "name": "HKS Vision",
+        "url": "https://www.hksvision.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.hksvision.com/images/hks-vision-logo.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.hksvision.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.hksvision.com/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LED Color Metrics Explained",
+          "item": "https://www.hksvision.com/led-color-metrics-explained"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <nav class="nav" aria-label="Main">
+        <a class="nav-logo" href="/">
+            <img src="/images/hks-vision-logo.png" alt="HKS Vision" width="400" height="338">
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a class="nav-link" href="/">Home</a></li>
+            <li><a class="nav-link" href="/products">Products</a></li>
+            <li><a class="nav-link" href="/technology">Technology</a></li>
+            <li><a class="nav-link active" href="/guides" aria-current="page">Guides</a></li>
+            <li><a class="nav-link" href="/about">About</a></li>
+            <li><a class="nav-link" href="/contact">Contact</a></li>
+        </ul>
+        <a class="nav-cta" href="/contact">Request Info</a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+    </nav>
+
+    <main class="page">
+        <div class="section">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a><span aria-hidden="true">/</span><a href="/guides">Guides</a><span aria-hidden="true">/</span><span aria-current="page">LED Color Metrics Explained</span>
+            </nav>
+
+            <header class="section-header">
+                <div class="label">Guide</div>
+                <h1 class="section-title">LED Color Metrics Explained</h1>
+                <p class="section-intro">What the numbers on an LED datasheet or analyzer report mean: chromaticity, color temperature, Duv, dominant wavelength, hue, saturation and intensity, color rendering and color difference.</p>
+                <p class="guide-meta label-dim">HKS Vision · Updated 16 December 2026</p>
+            </header>
+
+            <div class="guide-layout">
+                <article class="prose">
+                    <p>LED specifications and test reports use a handful of standard measures of color, most of them defined by the CIE (International Commission on Illumination). This guide explains what each one means and when to use it.</p>
+
+                    <h2>CIE 1931 XYZ and xy chromaticity</h2>
+                    <p>The CIE 1931 system describes any color with three <strong>tristimulus values</strong>, X, Y and Z, calculated by weighting the light's spectrum with three standard color-matching functions that model the average human eye. Y is the luminance, the brightness of the light.</p>
+                    <p>Removing brightness leaves the <strong>chromaticity coordinates</strong>:</p>
+                    <p class="formula">x = X / (X + Y + Z)&emsp;&emsp;y = Y / (X + Y + Z)</p>
+                    <p>Every color can be plotted as a point (x, y) on the CIE 1931 chromaticity diagram. LED datasheets and bin definitions are most often given in x and y.</p>
+
+                    <h2>CIE 1976 u′v′</h2>
+                    <p>Equal distances on the xy diagram don't look equally different: the diagram is stretched in the green region. The CIE 1976 u′v′ diagram corrects much of this, so it is used for color tolerances. It is calculated from x and y:</p>
+                    <p class="formula">u′ = 4x / (−2x + 12y + 3)&emsp;&emsp;v′ = 9y / (−2x + 12y + 3)</p>
+                    <p>The difference between two colors is then given as <strong>Δu′v′</strong>, the straight-line distance between their two points.</p>
+
+                    <h2>Correlated color temperature (CCT)</h2>
+                    <p>A blackbody radiator changes color as it heats up, from red through orange and white to bluish white. Its colors trace a curve on the chromaticity diagram called the <strong>Planckian locus</strong>. The CCT of a white LED is the temperature, in kelvin, of the point on that curve closest to the LED's color, measured on the CIE 1960 uv diagram.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col">CCT</th><th scope="col">Appearance</th><th scope="col">Typical use</th></tr></thead>
+                            <tbody>
+                                <tr><td>2700–3000K</td><td>Warm white</td><td>Homes, hospitality</td></tr>
+                                <tr><td>3500–4500K</td><td>Neutral white</td><td>Offices, retail</td></tr>
+                                <tr><td>5000–6500K</td><td>Cool white, daylight</td><td>Industry, inspection, outdoor</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Duv</h2>
+                    <p>Many different colors share the same CCT, so CCT alone doesn't pin down a white LED's color. <strong>Duv</strong> is the distance from the Planckian locus: positive values lie above the curve and look greenish, negative values lie below it and look pinkish. White LEDs for general lighting are usually specified close to zero.</p>
+
+                    <h2>Dominant wavelength and purity</h2>
+                    <p>Colored LEDs are usually described by <strong>dominant wavelength</strong>. Draw a line from the white point through the LED's color point to the edge of the chromaticity diagram; the wavelength where it meets the edge is the dominant wavelength. It matches the hue the eye sees, which is why it is used for red, amber, green and blue LEDs rather than peak wavelength. <strong>Purity</strong> says how close the color is to that pure spectral color.</p>
+
+                    <h2>RGB, hue, saturation and intensity (HSI)</h2>
+                    <p>Production LED analyzers often describe color the way a color sensor sees it: as the light's <strong>red, green and blue (RGB)</strong> content. Those three values are easier to compare when converted to <strong>HSI</strong>:</p>
+                    <ul>
+                        <li><strong>Hue</strong> is the color's position on a 360° color wheel, in degrees: red is near 0°, green near 120° and blue near 240°. It is a quick way to tell a red LED from an amber or green one.</li>
+                        <li><strong>Saturation</strong> is how pure the color is. White sits at the center of the wheel, at 0%; solid colors such as red, green and blue sit near the edge, at around 95–100%. The whiter an LED, the lower its saturation.</li>
+                        <li><strong>Intensity</strong> is the LED's brightness as a relative number. It is ideal for spotting missing, dim or wrongly driven LEDs by comparison with known-good parts, but it is not an absolute photometric unit such as candela or lumen.</li>
+                    </ul>
+                    <p>Because HSI values are relative, limits are normally set by measuring a number of known-good LEDs of each color and recording their range.</p>
+
+                    <h2>Color rendering: CRI and TM-30 (Rf, Rg)</h2>
+                    <p>The <strong>Color Rendering Index (CRI, Ra)</strong> describes how naturally a white light shows the colors of objects compared with a reference source of the same CCT. Ra is the average score for eight pastel test colors, with 100 the maximum. None of the eight is a strong red, so specifications often also quote <strong>R9</strong>, the score for saturated red, which many LEDs render poorly.</p>
+                    <p><strong>IES TM-30</strong> is a newer method based on 99 color samples. It gives a <strong>fidelity index, Rf</strong> (0–100, similar in meaning to CRI), and a <strong>gamut index, Rg</strong>: around 100 means colors look about as saturated as under the reference source, above 100 more saturated, below 100 more muted.</p>
+
+                    <h2>Color difference: ΔE</h2>
+                    <p><strong>ΔE</strong> expresses how different two colors look as a single number, usually in the CIELAB color space, where ΔE*ab is the distance between the two colors' L*, a* and b* values. Differences below about 1 are generally not visible. In LED testing, ΔE is a convenient way to compare each part with a golden sample.</p>
+
+                    <h2>MacAdam ellipses and SDCM</h2>
+                    <p>A <strong>MacAdam ellipse</strong> is the region around a color point within which people can't reliably see a difference. Its size is given in steps, also called <strong>SDCM</strong> (standard deviation of color matching). Colors within a 1-step ellipse are practically indistinguishable, and LED makers commonly quote color consistency as 2-, 3- or 5-step: the smaller the number, the more closely the LEDs match.</p>
+
+                    <h2>Which metric to use</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th scope="col">Question</th><th scope="col">Metric</th></tr></thead>
+                            <tbody>
+                                <tr><td>Is this white LED the right color?</td><td>x, y or u′, v′, with a Δu′v′ or MacAdam limit</td></tr>
+                                <tr><td>How warm or cool is it?</td><td>CCT, together with Duv</td></tr>
+                                <tr><td>Is this colored LED the right hue?</td><td>Dominant wavelength</td></tr>
+                                <tr><td>Does it render colors well?</td><td>CRI (Ra and R9) or TM-30 Rf/Rg</td></tr>
+                                <tr><td>Is this LED the right color, quickly?</td><td>Hue and saturation</td></tr>
+                                <tr><td>Is it fitted and bright enough?</td><td>Relative intensity</td></tr>
+                                <tr><td>Does it match the reference part?</td><td>ΔE or Δu′v′</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Measuring these values</h2>
+                    <p>Chromaticity, dominant wavelength, CCT and HSI can be measured quickly on every LED in production. Color rendering (CRI and TM-30) needs the full spectrum and is normally measured in the lab with a spectroradiometer. The <a href="/led-color-analyzer">HKS Vision LED Color Analyzer</a> reports CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for up to 20 LEDs at once. For test setup advice, see <a href="/how-to-measure-led-color">how to measure LED color and CCT</a>.</p>
+                </article>
+
+                <aside class="guide-aside" aria-label="Related">
+                    <div class="aside-card">
+                        <img src="/images/led-analyzer-product.jpeg" alt="HKS Vision LED Color Analyser with multi-channel fiber-optic probes" width="1280" height="882" loading="lazy" decoding="async">
+                        <div class="aside-title">HKS Vision LED Color Analyzer</div>
+                        <p class="aside-text">Multi-channel LED colour analyser: up to 20 fiber-optic channels, CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.</p>
+                        <a class="btn-primary" href="/led-color-analyzer">View Product <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    </div>
+                    <div class="aside-card">
+                        <div class="aside-title">More guides</div>
+                        <ul class="aside-links">
+                            <li><a href="/what-is-an-led-color-analyzer">What Is an LED Color Analyzer?</a></li>
+                            <li><a href="/how-to-measure-led-color">How to Measure LED Color and CCT</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <section class="accent-band" aria-label="Contact us">
+            <div class="accent-band-inner">
+                <div>
+                    <div class="accent-band-eyebrow">Ready to see more?</div>
+                    <div class="accent-band-text">Request technical specifications &amp; pricing</div>
+                </div>
+                <a class="btn-white" href="/contact">Contact Us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <img src="/images/hks-vision-logo.png" alt="HKS Vision" width="400" height="338" loading="lazy" decoding="async">
+                <p>Professional LED color measurement &amp; industrial vision systems. Engineered in Italy.</p>
+                <div class="made-in-italy"><span class="italy-flag" aria-hidden="true"><span></span><span></span><span></span></span><span>Designed in Italy</span></div>
+            </div>
+            <div>
+                <div class="footer-col-title">Products</div>
+                <a class="footer-link" href="/led-color-analyzer">LED Color Analyzer</a>
+                <a class="footer-link" href="/cd12mp-cs-camera">CD12MP-CS Camera</a>
+                <a class="footer-link" href="/cd20mp-camera">CD20MP-C Camera</a>
+                <a class="footer-link" href="/high-speed-camera">HS1600 High-Speed Camera</a>
+            </div>
+            <div>
+                <div class="footer-col-title">Company</div>
+                <a class="footer-link" href="/about">About</a>
+                <a class="footer-link" href="/technology">Technology</a>
+                <a class="footer-link" href="/guides">LED Measurement Guides</a>
+                <a class="footer-link" href="/contact">Contact</a>
+            </div>
+            <div>
+                <div class="footer-col-title">Contact</div>
+                <a class="footer-link" href="mailto:info@hksvision.com">info@hksvision.com</a>
+                <span class="footer-link small">Italy, EU</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-bottom-text">&copy; 2026 HKS Vision. All rights reserved.</span>
+            <span class="footer-bottom-text">The Third Eye</span>
+        </div>
+    </footer>
+
+    <script src="/main.js?v=9eda0fa0" defer></script>
+</body>
+</html>
