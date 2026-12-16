@@ -167,6 +167,7 @@ FOOTER = f'''    <footer class="footer">
                 <a class="footer-link" href="about.html">About</a>
                 <a class="footer-link" href="technology.html">Technology</a>
                 <a class="footer-link" href="guides.html">LED Measurement Guides</a>
+                <a class="footer-link" href="/catalogue/hks-vision-product-catalogue.pdf" download>Product Catalogue (PDF)</a>
                 <a class="footer-link" href="contact.html">Contact</a>
             </div>
             <div>
@@ -218,14 +219,14 @@ def guide_cards(indent="                ", skip=None):
 
 
 # Product data. Spec values follow the existing site's published specs.
-LED_SPECS = [("Channels", "4 to 20 fiber-optic channels"), ("Outputs", "CIE xy, u′v′, dominant wavelength, CCT, RGB, HSI"),
+LED_SPECS = [("Channels", "4, 6, 8, 12, 16 or 20 fiber-optic channels"), ("Outputs", "CIE xy, u′v′, dominant wavelength, CCT, RGB, HSI"),
              ("Accuracy", "CIE xy ±0.01"), ("Wavelength", "380–760 nm"), ("Test Time", "20 channels in &lt; 300 ms"),
              ("Interface", "USB-C and RS232")]
 CAM_SPECS = [("Resolution", "12.3 Megapixel"), ("Mount", "C/CS-Mount"),
              ("Lens Focus", "Adjustable back focus (12.5–22.4 mm)"), ("Optical Range", "450–650 nm"),
              ("Output Formats", "RAW12/10/8, COMP8"), ("Data Outputs", "RGB, HSI, Wavelength, CCT, CIE xy")]
 
-LED_SPECS_FULL = [("Channels", "4, 6, 8, 12, 16 or 20 (HKS-4P to HKS-20P)"),
+LED_SPECS_FULL = [("Channels", "4, 6, 8, 12, 16 or 20 (HKS-4P, -6P, -8P, -12P, -16P, -20P)"),
                   ("Fiber Optics", "1 mm flexible fiber, 1 m long; fits light guide probes"),
                   ("Wavelength", "380–760 nm"),
                   ("Outputs", "CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, CCT, RGB, hue, saturation, intensity"),
@@ -238,6 +239,24 @@ LED_SPECS_FULL = [("Channels", "4, 6, 8, 12, 16 or 20 (HKS-4P to HKS-20P)"),
 LED_MODELS = [("HKS-4P", 4), ("HKS-6P", 6), ("HKS-8P", 8), ("HKS-12P", 12), ("HKS-16P", 16), ("HKS-20P", 20)]
 MODEL_PAGE_CHANNELS = (4, 6, 8, 12, 16, 20)   # models with their own page
 DATASHEET = "datasheets/hks-vision-led-analyser-datasheet.pdf"
+CHANNEL_OPTIONS = "4, 6, 8, 12, 16 or 20"
+MODEL_LIST = "HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P and HKS-20P"
+
+
+def print_channel_overlay(shown=True, compact=False):
+    """Overlay for the HKS-4P photo in PDFs: the six channel options, and which model the photo shows."""
+    chip = ("background:#1847D4;color:#fff;padding:0.7mm 1.9mm;border-radius:0.7mm;font-weight:500;"
+            "font-size:7pt;letter-spacing:0.04em")
+    chips = "".join(f'<span style="{chip}">{n}</span>' for _, n in LED_MODELS)
+    words = ('<span style="color:#9db3ff;margin-right:0.6mm">Channels</span>' + chips if compact else
+             f'<span style="color:#9db3ff;margin-right:1mm">Available in</span>{chips}<span style="margin-left:0.6mm">channels</span>')
+    bar = ('<div style="position:absolute;left:0;right:0;bottom:0;padding:2.3mm 2mm;background:rgba(8,8,10,.88);'
+           f"color:#fff;display:flex;align-items:center;justify-content:center;gap:{'1.1mm' if compact else '1.5mm'};"
+           f"font-family:'DM Mono',Menlo,monospace;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase\">{words}</div>")
+    tag = ('<div style="position:absolute;left:2.6mm;top:2.6mm;background:#fff;border:0.3mm solid #d6dbe8;color:#5b6070;'
+           "padding:0.7mm 2mm;border-radius:0.7mm;font-family:'DM Mono',Menlo,monospace;font-size:5.8pt;"
+           'letter-spacing:.1em;text-transform:uppercase">Shown: HKS-4P · 4 channels</div>') if shown else ""
+    return tag + bar
 
 
 def model_slug(n):
@@ -271,7 +290,8 @@ CAM_DESC = ("Professional 12.3 Megapixel industrial camera with adjustable back 
 
 LED_VISUAL = '''<div class="product-visual">
                         <img src="images/hks-vision-hks-4p-led-analyser.jpg" alt="HKS Vision 4-channel LED analyser, model HKS-4P, with fiber-optic channel ports, RS232 terminal block and USB-C" width="1400" height="1050">
-                        <div class="visual-leds" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                        <div class="visual-shown">Shown: HKS-4P · 4 channels</div>
+                        <div class="visual-channels"><span class="vc-label">Available in</span><b>4</b><b>6</b><b>8</b><b>12</b><b>16</b><b>20</b><span>channels</span></div>
                     </div>'''
 HS_SPECS_SHORT = [("Sensor", "Sony IMX426 global shutter CMOS"), ("Resolution", "0.5 MP color (816 × 624)"),
                   ("Frame Rate", "Up to 1,594.75 fps (full res.)"), ("Exposure", "0.0008–838.86 ms"),
@@ -458,6 +478,7 @@ products = head("LED Color Analyzers & Machine Vision Cameras | HKS Vision",
             <header class="section-header">
                 <div class="label">Product Line</div>
                 <h1 class="section-title">Instruments of<br>Precision</h1>
+                <a class="btn-outline header-download" href="/catalogue/hks-vision-product-catalogue.pdf" download>Download the product catalogue (PDF) {ARROW}</a>
             </header>
             <div class="products-grid is-linked">
                 <article class="product-card">
@@ -573,7 +594,7 @@ steps_html = "\n".join(f'''                <li class="tech-step">
                         {DIAGRAMS[i + 1]}
                     </div>
                 </li>''' for i, (n, t, d) in enumerate(STEPS))
-PERF = [("Channels", "4 – 20", "Measured in parallel"), ("Wavelength", "380–760 nm", "Visible LEDs"),
+PERF = [("Channels", "Up to 20", "4, 6, 8, 12, 16 or 20 per model"), ("Wavelength", "380–760 nm", "Visible LEDs"),
         ("Color Accuracy", "xy ±0.01", "CIE 1931 xy / 1976 u′v′"), ("Test Time", "&lt; 300 ms", "All 20 channels"),
         ("Intensity", "&lt; 3%", "Repeatability"), ("Interface", "USB-C / RS232", "USB or 8–24 V power")]
 perf_html = "\n".join(f'''                    <div class="perf-cell">
@@ -856,7 +877,7 @@ LED_EXTRA = f'''            <section class="content-section" aria-labelledby="ov
 
             <section class="content-section" aria-labelledby="models-title">
                 <div class="label">Models</div>
-                <h2 class="content-heading" id="models-title">Six models, from 4 to 20 channels</h2>
+                <h2 class="content-heading" id="models-title">Six models: 4, 6, 8, 12, 16 or 20 channels</h2>
                 <div class="prose">
                     <p>Every model has the same housing, optics, accuracy and interfaces; they differ only in the number of fiber-optic channels, which is the number of LEDs you can test at once. Choose a model with at least as many channels as the LEDs you need to check in one test cycle.</p>
 {models_table()}
@@ -945,7 +966,7 @@ write("led-color-analyzer.html", detail_page(
      "led-color-analyzer.html", "images/hks-vision-hks-4p-led-analyser.jpg"),
     "01", "LED Color Analyzer", "HKS-LCA SERIES", LED_DESC, LED_VISUAL.replace("\n                    ", "\n                "), LED_SPECS_FULL,
     "Features",
-    [(ICON_CHIP, "Up to 20 Channels", "Six models, HKS-4P to HKS-20P, with 4, 6, 8, 12, 16 or 20 fiber-optic channels and good consistency between channels."),
+    [(ICON_CHIP, "Up to 20 Channels", "Six models with 4, 6, 8, 12, 16 or 20 fiber-optic channels, and good consistency between channels."),
      (ICON_BOLT, "Parallel Testing", "Every channel is measured at once: 20 LEDs in under 300 ms, so LED tests add almost nothing to cycle time."),
      (ICON_NETWORK, "USB-C &amp; RS232", "Connects to any test system over USB-C or RS232, powered over USB or from an 8–24 V supply."),
      (ICON_SCREEN, "Calibration &amp; Tools", "User calibration of xy, dominant wavelength and intensity, plus a free debugging tool and reference code.")],
@@ -957,7 +978,7 @@ write("led-color-analyzer.html", detail_page(
         ("What does the HKS Vision LED Color Analyzer measure?",
          "For each LED: RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′, for LEDs from 380 to 760 nm."),
         ("How many LEDs can it test at once?",
-         "There are six models, HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P and HKS-20P, with 4 to 20 channels, one LED per channel. All channels are measured in parallel, and a 20-channel unit tests all 20 LEDs in under 300 ms."),
+         "There are six models, HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P and HKS-20P, with 4, 6, 8, 12, 16 and 20 channels respectively, one LED per channel. All channels are measured in parallel, and a 20-channel unit tests all 20 LEDs in under 300 ms."),
         ("How accurate is it?",
          "CIE xy accuracy is ±0.01 and intensity repeatability is better than 3%. Intensity is a relative value from 0 to 99999 for comparing LEDs, not an absolute photometric unit. You can calibrate xy, dominant wavelength and intensity against your own reference LEDs."),
         ("How does it connect to a test system?",
@@ -1085,7 +1106,7 @@ def model_page(model, n):
         (f"How does the {model} connect to a test system?",
          "Over USB-C or RS232. It can be powered over USB or from an 8–24 V supply, and comes with a free debugging tool and reference code."),
         (f"How is the {model} different from the other HKS Vision LED analysers?",
-         "Only in the number of channels. All six models, HKS-4P to HKS-20P, share the same 92 × 54 × 30 mm housing, 380–760 nm range, CIE xy ±0.01 accuracy and USB-C and RS232 interfaces."),
+         f"Only in the number of channels. All six models ({MODEL_LIST}) share the same 92 × 54 × 30 mm housing, 380–760 nm range, CIE xy ±0.01 accuracy and USB-C and RS232 interfaces."),
     ]
     product = {
         "@type": "Product", "@id": url + "#product", "name": f"HKS Vision {model} {name}", "url": url,
@@ -1165,10 +1186,28 @@ for _model, _n in LED_MODELS:
 
 
 # ── PDF datasheet (printed by headless Chrome; skipped if Chrome isn't installed) ──
+def find_chrome():
+    return next((c for c in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                             shutil.which("google-chrome") or "", shutil.which("chromium") or ""]
+                 if c and Path(c).exists()), None)
+
+
+def print_pdf(html, rel_out):
+    """Print an HTML string to OUT/rel_out as a PDF with headless Chrome."""
+    out = OUT / rel_out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "print.html"
+        src.write_text(html, encoding="utf-8")
+        subprocess.run([find_chrome(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--user-data-dir={tmp}/profile", "--allow-file-access-from-files",
+                        "--virtual-time-budget=10000", f"--print-to-pdf={out}", src.as_uri()],
+                       check=True, capture_output=True, timeout=180)
+    print(f"wrote {rel_out}")
+
+
 def build_datasheet():
-    chrome = next((c for c in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-                               shutil.which("google-chrome") or "", shutil.which("chromium") or ""]
-                   if c and Path(c).exists()), None)
+    chrome = find_chrome()
     if not chrome:
         print(f"skipped {DATASHEET}: Google Chrome not found")
         return
@@ -1180,7 +1219,7 @@ def build_datasheet():
     model_rows = "\n".join(f"<tr><td>{m}</td><td>{c} channels</td><td>{c} LEDs</td></tr>" for m, c in LED_MODELS)
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<title>HKS Vision LED Analyser Datasheet: HKS-4P to HKS-20P</title>
+<title>HKS Vision LED Analyser Datasheet: HKS-4P, 6P, 8P, 12P, 16P, 20P</title>
 <style>
 @page {{ size: A4; margin: 0; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -1225,11 +1264,11 @@ th, td {{ text-align: left; vertical-align: top; padding: 1.1mm 2.5mm; border-bo
     <h1>HKS Vision LED Analyser</h1>
     <div class="models">HKS-4P · HKS-6P · HKS-8P · HKS-12P · HKS-16P · HKS-20P</div>
     <div class="hero">
-      <img src="{img}" alt="HKS Vision HKS-4P LED analyser">
+      <div style="position:relative;border-radius:1.5mm;overflow:hidden"><img src="{img}" alt="HKS Vision HKS-4P LED analyser">{print_channel_overlay()}</div>
       <div>
         <p class="lead">The HKS Vision LED Analyser tests the color and brightness of LEDs during production testing. Flexible 1 mm fiber-optic probes guide light from up to 20 LEDs to the analyser, which measures every channel in parallel and reports RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′ over USB-C or RS232.</p>
         <div class="stats">
-          <div class="stat"><b>4 – 20</b><span>Channels</span></div>
+          <div class="stat"><b>6 models</b><span>4, 6, 8, 12, 16 or 20 ch.</span></div>
           <div class="stat"><b>&lt; 300 ms</b><span>20 channels, parallel</span></div>
           <div class="stat"><b>xy ±0.01</b><span>Color accuracy</span></div>
           <div class="stat"><b>380–760 nm</b><span>Wavelength range</span></div>
@@ -1281,19 +1320,366 @@ th, td {{ text-align: left; vertical-align: top; padding: 1.1mm 2.5mm; border-bo
 </section>
 </body></html>
 '''
-    out = OUT / DATASHEET
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        src = Path(tmp) / "datasheet.html"
-        src.write_text(html, encoding="utf-8")
-        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--user-data-dir={tmp}/profile", "--allow-file-access-from-files",
-                        "--virtual-time-budget=5000", f"--print-to-pdf={out}", src.as_uri()],
-                       check=True, capture_output=True, timeout=120)
-    print(f"wrote {DATASHEET}")
+    print_pdf(html, DATASHEET)
 
 
 build_datasheet()
+
+
+# ── Product catalogue (A4 PDF for customers; printed by headless Chrome) ────
+CATALOGUE = "catalogue/hks-vision-product-catalogue.pdf"
+
+CATALOGUE_CSS = """
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink: #0b0b0d; --accent: #1847D4; --muted: #5b6070; --line: #e3e5ec; --soft: #f4f6fb; }
+body { font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, .display { font-family: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -0.02em; }
+.mono { font-family: 'DM Mono', Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.page:last-child { page-break-after: auto; }
+.dark { background: #08080a; color: #fff; }
+
+/* running header / footer on inner pages */
+.head { display: flex; justify-content: space-between; align-items: center; padding: 10mm 16mm 0; }
+.head img { height: 11mm; }
+.head .mono { font-size: 7pt; color: var(--muted); }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.2pt; color: var(--muted); border-top: 0.25mm solid var(--line); padding-top: 3mm; }
+.foot b { color: var(--accent); font-weight: 600; }
+.body { padding: 7mm 16mm 0; }
+
+.eyebrow { font-size: 7.6pt; color: var(--accent); font-weight: 500; }
+.title { font-size: 28pt; line-height: 1.02; margin: 2mm 0 1.5mm; font-weight: 600; }
+.model { font-size: 8.2pt; color: var(--muted); }
+.lead { font-size: 10.4pt; line-height: 1.55; color: #24262d; }
+h2 { font-size: 12.5pt; font-weight: 600; margin: 6mm 0 2.6mm; padding-bottom: 1.6mm; border-bottom: 0.5mm solid var(--accent); }
+h3 { font-size: 10pt; font-weight: 600; margin-bottom: 1mm; }
+
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8mm; margin-top: 6mm; align-items: center; }
+.photo { background: #fff; border: 0.3mm solid var(--line); border-radius: 2mm; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; margin-top: 5mm; }
+.stat { background: var(--soft); border: 0.3mm solid #dfe4f3; border-radius: 1.2mm; padding: 2.8mm 3.4mm; }
+.stat b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 14.5pt; color: var(--accent); letter-spacing: -0.01em; font-weight: 600; }
+.stat span { font-size: 6.8pt; color: var(--muted); }
+
+ul.ticks { list-style: none; }
+ul.ticks li { padding: 0 0 1.9mm 4.6mm; position: relative; break-inside: avoid; }
+ul.ticks li::before { content: ""; position: absolute; left: 0; top: 1.75mm; width: 1.9mm; height: 1.9mm; background: var(--accent); }
+.cols2 { columns: 2; column-gap: 8mm; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 1.2mm 2.4mm; border-bottom: 0.25mm solid var(--line); }
+.specs th { width: 34%; font-weight: 600; background: #f7f7f9; color: #2b2d34; }
+.grid-t thead th { background: var(--ink); color: #fff; font-family: 'DM Mono', Menlo, monospace; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
+.specs.specs2 { table-layout: fixed; }
+.specs.specs2 th { width: 17%; }
+.specs.specs2 td { width: 33%; }
+.specs.specs2 td + th { border-left: 0.6mm solid #fff; }
+.models td:first-child, .models td:nth-child(2) { white-space: nowrap; }
+.grid-t tbody th { font-weight: 600; background: #f7f7f9; width: 22%; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.card { border: 0.3mm solid var(--line); border-top: 0.8mm solid var(--accent); padding: 3.4mm 3.6mm; border-radius: 0 0 1.2mm 1.2mm; }
+.card p { font-size: 8.4pt; color: #3a3d46; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.small { font-size: 8.6pt; color: #30333b; }
+.small p + p { margin-top: 1.4mm; }
+.cols2 p { break-inside: avoid; }
+.leds { display: inline-flex; gap: 1.6mm; }
+.leds i { width: 2.2mm; height: 2.2mm; border-radius: 50%; display: block; }
+.leds i:nth-child(1) { background: #ff2a2a; box-shadow: 0 0 2mm #ff2a2a; }
+.leds i:nth-child(2) { background: #20e060; box-shadow: 0 0 2mm #20e060; }
+.leds i:nth-child(3) { background: #2a6bff; box-shadow: 0 0 2mm #2a6bff; }
+.leds i:nth-child(4) { background: #fff; box-shadow: 0 0 2mm #fff; }
+
+/* cover */
+.cover { padding: 16mm; }
+.cover .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 0.3mm, transparent 0.3mm), linear-gradient(90deg, rgba(255,255,255,.045) 0.3mm, transparent 0.3mm); background-size: 15mm 15mm; }
+.cover .glow { position: absolute; width: 170mm; height: 170mm; right: -60mm; top: 60mm; background: radial-gradient(circle, rgba(24,71,212,.55), rgba(24,71,212,0) 65%); }
+.cover > * { position: relative; }
+.cover .logo { height: 24mm; }
+.cover .kicker { margin-top: 30mm; font-size: 8pt; color: #9db3ff; }
+.cover h1 { font-size: 50pt; line-height: 0.98; font-weight: 600; margin-top: 4mm; }
+.cover h1 em { font-style: normal; color: #4d7bff; }
+.cover .sub { font-size: 12pt; color: #c9ccd6; max-width: 120mm; margin-top: 6mm; line-height: 1.5; }
+.cover .shot { position: absolute; left: 16mm; right: 16mm; bottom: 30mm; height: 72mm; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3mm; }
+.cover .shot div { background: #fff; border-radius: 2mm; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cover .shot img { width: 100%; height: 100%; object-fit: contain; }
+.cover .shot div:not(:first-child) img { padding: 1.5mm; }
+.cover .bottom { position: absolute; left: 16mm; right: 16mm; bottom: 14mm; display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: #9aa0ad; }
+
+/* LED channel configurations */
+.cfgs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.4mm; }
+.cfg { border: 0.3mm solid var(--line); border-top: 0.8mm solid var(--accent); border-radius: 0 0 1.2mm 1.2mm; padding: 2.8mm 1.6mm 2.6mm; text-align: center; }
+.cfg-n { font-family: 'Space Grotesk', sans-serif; font-size: 21pt; font-weight: 600; color: var(--accent); line-height: 1; }
+.cfg-l { font-size: 6pt; color: var(--muted); margin-top: 0.8mm; }
+.ports { display: grid; gap: 0.7mm; justify-content: center; align-content: center; height: 4mm; margin: 2.4mm 0 2.2mm; }
+.ports span { display: block; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #0b0b0d; }
+.cfg-m { font-size: 6.8pt; font-weight: 500; color: var(--ink); }
+
+/* range overview */
+.range { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.range .item { display: grid; grid-template-columns: 30mm 1fr; gap: 4mm; border: 0.3mm solid var(--line); border-radius: 1.5mm; padding: 3mm; align-items: center; }
+.range .item .photo { height: 26mm; border: none; }
+.range .item .num { font-size: 6.8pt; color: var(--accent); }
+.range .item h3 { margin: 0.6mm 0 0.6mm; }
+.range .item p { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+.creds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; margin-top: 5mm; }
+.creds div { background: var(--ink); color: #fff; border-radius: 1.2mm; padding: 3.2mm 3.4mm; }
+.creds b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 12pt; font-weight: 600; }
+.creds span { font-size: 6.6pt; color: #9aa0ad; }
+
+/* product page band */
+.band { display: flex; align-items: center; gap: 3mm; margin-bottom: 1mm; }
+.band .n { background: var(--accent); color: #fff; font-size: 7pt; padding: 0.8mm 2mm; border-radius: 0.8mm; }
+
+/* back page */
+.contact { position: absolute; left: 0; right: 0; bottom: 0; height: 128mm; padding: 14mm 16mm; }
+.contact h2 { color: #fff; border: none; font-size: 26pt; line-height: 1.05; margin: 3mm 0 4mm; padding: 0; }
+.contact .lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 9mm; }
+.contact .lines div { border-top: 0.4mm solid #2b2f3a; padding-top: 3mm; }
+.contact .lines span { font-size: 6.8pt; color: #8a90a0; display: block; margin-bottom: 1mm; }
+.contact .lines b { font-size: 11pt; font-family: 'Space Grotesk', sans-serif; font-weight: 500; }
+.contact .legal { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; font-size: 7pt; color: #6d7383; display: flex; justify-content: space-between; }
+"""
+
+
+def build_catalogue():
+    chrome = find_chrome()
+    if not chrome:
+        print(f"skipped {CATALOGUE}: Google Chrome not found")
+        return
+
+    def uri(p):
+        return (REPO / p).resolve().as_uri()
+
+    logo, logo_white = uri("images/hks-vision-logo.png"), uri("images/hks-vision-logo-white.png")
+    led_img = uri("images/hks-vision-hks-4p-led-analyser.jpg")
+    c12, c20, hs = uri("images/cd12mp-cs-camera-front.jpg"), uri("images/cd20mp-camera-print.jpg"), uri("images/high-speed-camera.jpg")
+    edition = "Edition December 2026"
+
+    def head(section):
+        return f'<div class="head"><img src="{logo}" alt="HKS Vision"><div class="mono">{section}</div></div>'
+
+    def foot(page):
+        return (f'<div class="foot"><span><b>HKS Vision</b> · Product Catalogue · {edition}</span>'
+                f'<span>www.hksvision.com · info@hksvision.com · {page:02d}</span></div>')
+
+    def spec_table(rows, cols=1):
+        if cols == 1:
+            return '<table class="specs">' + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</table>"
+        half = (len(rows) + 1) // 2
+        pairs = zip(rows[:half], rows[half:] + [("", "")])
+        return ('<table class="specs specs2">' + "".join(
+            f"<tr><th>{a}</th><td>{b}</td><th>{c}</th><td>{d}</td></tr>" for (a, b), (c, d) in pairs) + "</table>")
+
+    def cards(items):
+        return '<div class="cards">' + "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in items) + "</div>"
+
+    def product_page(page, num, section, name, model, desc, img, ratio, stats, highlights_title, highlights, specs_rows, extra="", spec_cols=1, photo_extra=""):
+        stats_html = "".join(f'<div class="stat"><b>{v}</b><span class="mono">{k}</span></div>' for v, k in stats)
+        return f'''
+<section class="page">
+  {head(section)}
+  <div class="body">
+    <div class="band"><span class="n mono">{num}</span><span class="eyebrow mono">{section}</span></div>
+    <h1 class="title">{name}</h1>
+    <div class="model mono">{model}</div>
+    <div class="hero">
+      <div class="photo" style="aspect-ratio:{ratio};position:relative"><img src="{img}" alt="{name}">{photo_extra}</div>
+      <div><p class="lead">{desc}</p><div class="stats">{stats_html}</div></div>
+    </div>
+    <h2>{highlights_title}</h2>
+    {cards(highlights) if isinstance(highlights, list) else highlights}
+    {"<h2>Specifications</h2>" + spec_table(specs_rows, spec_cols) if specs_rows else ""}
+    {extra}
+  </div>
+  {foot(page)}
+</section>'''
+
+    def config_tiles():
+        tiles = []
+        for m, n in LED_MODELS:
+            cols = n if n <= 8 else n // 2
+            tiles.append(f'<div class="cfg"><div class="cfg-n">{n}</div><div class="mono cfg-l">channels</div>'
+                         f'<div class="ports" style="grid-template-columns:repeat({cols},1.5mm)">{"<span></span>" * n}</div>'
+                         f'<div class="mono cfg-m">{m}</div></div>')
+        return ('<p class="small" style="margin:-0.6mm 0 2.6mm">One fiber-optic channel per LED. Choose the model with at least as many '
+                'channels as the LEDs you test at once; all six share the same specifications.</p>'
+                '<div class="cfgs">' + "".join(tiles) + "</div>")
+
+    led_features = ["USB-C and RS232 interfaces for any test system", "Measures LEDs from 380 to 760 nm",
+                    "Wide brightness range: LEDs from 0 to 600 lm", "Good consistency between channels",
+                    "Outputs CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, RGB, hue, saturation and intensity",
+                    "Correlated color temperature (CCT) output", "Parallel testing: all 20 channels in under 300 ms",
+                    "USB bus power or 8–24 V external supply", "User calibration of xy, dominant wavelength and intensity",
+                    "Free debugging tool and reference code", "Fits a range of light guide probes (not included)",
+                    "Compact 92 × 54 × 30 mm housing"]
+    model_use = {4: "Small boards, a few indicator LEDs", 6: "Small panels and modules", 8: "Control panels and keypads",
+                 12: "HMI panels, LED bars, interior lighting", 16: "Dense boards, LED strips, panelised PCBs",
+                 20: "Large arrays and high-volume lines"}
+    model_rows = "".join(f"<tr><td><b>{m}</b></td><td>{n} channels</td><td>{model_use[n]}</td></tr>" for m, n in LED_MODELS)
+
+    html = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>HKS Vision Product Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=block" rel="stylesheet">
+<style>{CATALOGUE_CSS}</style></head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="page dark cover">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <img class="logo" src="{logo_white}" alt="HKS Vision">
+  <div class="kicker mono">Product Catalogue · {edition}</div>
+  <h1>The Third Eye<br>of <em>Industry.</em></h1>
+  <p class="sub">LED color analysers and industrial machine vision cameras for production testing, inspection and high-speed imaging. Designed in Italy.</p>
+  <div class="shot">
+    <div style="position:relative"><img src="{led_img}" alt="HKS Vision LED analyser">{print_channel_overlay(shown=False, compact=True)}</div>
+    <div><img src="{c12}" alt="CD12MP-CS camera"></div>
+    <div><img src="{c20}" alt="CD20MP-C camera"></div>
+    <div><img src="{hs}" alt="HS1600 camera"></div>
+  </div>
+  <div class="bottom"><span class="mono">Designed in Italy</span><span class="mono">www.hksvision.com</span></div>
+</section>
+
+<!-- 2 · About + range -->
+<section class="page">
+  {head("About HKS Vision")}
+  <div class="body">
+    <div class="eyebrow mono">Designed in Italy · Professional Vision Systems</div>
+    <h1 class="title">Instruments of precision</h1>
+    <p class="lead" style="margin-top:4mm">HKS Vision builds instruments that see what human vision cannot: the exact coordinates of color, the brightness of every LED on a board and motion too fast for the eye. Our products are designed and engineered in Italy, combining precision machining with modern photonics and embedded systems engineering.</p>
+    <p class="lead" style="margin-top:3mm">From LED luminaire factories to automotive paint lines, from pharmaceutical QC labs to broadcast studios, HKS Vision instruments work where color accuracy is not optional. We supply complete measurement solutions: hardware, software, calibration and support, from a single, accountable partner.</p>
+    <div class="creds">
+      <div><b>Designed in Italy</b><span class="mono">Engineering</span></div>
+      <div><b>CIE xy ±0.01</b><span class="mono">Color accuracy</span></div>
+      <div><b>IP65</b><span class="mono">Industrial grade</span></div>
+      <div><b>ISO 9001</b><span class="mono">Compliant</span></div>
+    </div>
+    <h2>Product range</h2>
+    <div class="range">
+      <div class="item"><div class="photo"><img src="{led_img}" alt=""></div><div><div class="num mono">01 · Page 3</div><h3>LED Color Analyser</h3><p>Tests the color and brightness of LEDs through fiber optics. Six models with 4, 6, 8, 12, 16 or 20 channels.</p></div></div>
+      <div class="item"><div class="photo"><img src="{c12}" alt=""></div><div><div class="num mono">02 · Page 5</div><h3>CD12MP-CS Camera</h3><p>12.3 MP industrial camera with C/CS mount and adjustable back focus, for color analysis and spectral measurement.</p></div></div>
+      <div class="item"><div class="photo"><img src="{c20}" alt=""></div><div><div class="num mono">03 · Page 6</div><h3>CD20MP-C Camera</h3><p>Compact 20 MP color camera with Sony's 1-inch IMX183 sensor, bus powered over USB 3.0.</p></div></div>
+      <div class="item"><div class="photo"><img src="{hs}" alt=""></div><div><div class="num mono">04 · Page 7</div><h3>HS1600 High-Speed Camera</h3><p>1,600 fps color camera with Sony's IMX426 global shutter sensor, over 10GigE.</p></div></div>
+    </div>
+    <h2>Values</h2>
+    {cards([("Precision First", "Every component, every algorithm and every calibration is optimized for accuracy above all else."),
+            ("Italian Craft", "Designed and engineered in Italy, with a heritage of precision engineering."),
+            ("Full Spectrum", "From hardware to software to support, we provide complete measurement solutions.")])}
+  </div>
+  {foot(2)}
+</section>
+
+<!-- 3 · LED analyser -->
+{product_page(3, "01", "LED Color Analyser", "LED Color Analyser", "HKS-4P · HKS-6P · HKS-8P · HKS-12P · HKS-16P · HKS-20P",
+    "Tests the color and brightness of LEDs during production testing. Flexible 1 mm fiber-optic probes guide light from up to 20 LEDs to the analyser, which measures every channel in parallel and reports RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′ over USB-C or RS232.",
+    led_img, "4 / 3",
+    [("6 models", "4, 6, 8, 12, 16 or 20 ch."), ("&lt; 300 ms", "20 channels"), ("xy ±0.01", "Color accuracy"), ("380–760 nm", "Wavelength")],
+    "Choose your channel count", config_tiles(),
+    [], extra=f'<h2>Features</h2><ul class="ticks cols2">{"".join(f"<li>{x}</li>" for x in led_features)}</ul>',
+    photo_extra=print_channel_overlay())}
+
+<!-- 4 · LED analyser specs -->
+<section class="page">
+  {head("LED Color Analyser · Specifications")}
+  <div class="body">
+    <h2 style="margin-top:2mm">Specifications</h2>
+    {spec_table([("Models", "HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P, HKS-20P"), ("Channels", "4, 6, 8, 12, 16 or 20, measured in parallel")] + LED_COMMON_SPECS)}
+    <h2>Models</h2>
+    <table class="grid-t models"><thead><tr><th>Model</th><th>Channels (LEDs per test)</th><th>Typical use</th></tr></thead><tbody>{model_rows}</tbody></table>
+    <p class="small" style="margin-top:2mm">All models share the specifications above; only the number of channels differs. Choose at least as many channels as the LEDs you check in one test cycle.</p>
+    <h2>Outputs</h2>
+    <div class="small cols2">
+      <p><b>CIE 1931 xy / CIE 1976 u′v′:</b> the LED's color point, for color limits and binning.</p>
+      <p><b>Dominant wavelength:</b> the hue of colored LEDs, in nanometres.</p>
+      <p><b>CCT:</b> how warm or cool a white LED looks, in kelvin.</p>
+      <p><b>Hue and saturation:</b> position on a 360° color wheel and color purity, from 0% (white) to about 95–100% (solid color).</p>
+      <p><b>Intensity:</b> relative brightness from 0 to 99999 for comparing LEDs; not an absolute photometric unit.</p>
+    </div>
+  </div>
+  {foot(4)}
+</section>
+
+<!-- 5 · CD12MP-CS -->
+{product_page(5, "02", "Industrial Camera", "CD12MP-CS Industrial Camera", "HKS-CD12MP-CS",
+    CAM_DESC, c12, "625 / 665",
+    [("12.3 MP", "Resolution"), ("C / CS", "Lens mount"), ("450–650 nm", "Optical range"), ("RAW12", "Up to 12-bit output")],
+    "Highlights",
+    [("12.3 MP", "High-resolution sensor for detailed inspection and color analysis."),
+     ("C/CS Mount", "Versatile lens standard with adjustable back focus from 12.5 to 22.4 mm."),
+     ("RAW / RGB", "RAW12/10/8 and COMP8 formats, with RGB, HSI, wavelength, CCT and CIE xy data.")],
+    CAM_SPECS)}
+
+<!-- 6 · CD20MP-C -->
+{product_page(6, "03", "Industrial Camera", "CD20MP-C Industrial Camera", "HKS-CD20MP-C",
+    C20_DESC, c20, "1000 / 1061",
+    [("20 MP", "5488 × 3672"), ("1″", "Sony IMX183"), ("USB 3.0", "Bus powered, &lt; 3 W"), ("128 MB", "Frame buffer")],
+    "Highlights",
+    [("20 MP, 1-inch sensor", "5488 × 3672 color images from Sony's IMX183 with 2.4 μm pixels."),
+     ("Compact &amp; bus powered", "29 × 29 × 32.7 mm and about 75 g, powered over USB at under 3 W."),
+     ("Open software support", "Works with Halcon, VisionPro, LabVIEW and OpenCV, in C/C++, C#, Python and Java.")],
+    C20_SPECS, spec_cols=2)}
+
+<!-- 7 · HS1600 -->
+{product_page(7, "04", "High-Speed Camera", "HS1600 High-Speed Camera", "HKS-HS1600-10G",
+    HS_DESC, hs, "814 / 764",
+    [("1,600 fps", "Full resolution"), ("Global", "Shutter, Sony IMX426"), ("10GigE", "GigE Vision / GenICam"), ("C-Mount", "Lens mount")],
+    "Typical use cases",
+    [("High-speed motion analysis", "Slow down fast events to debug equipment and tune automation lines."),
+     ("Pneumatics &amp; feeders", "Test pneumatic cylinder strokes and watch vibratory bowl feeders frame by frame."),
+     ("Packaging inspection", "Inspect packaging machinery at speed, where color differentiation matters.")],
+    HS_SPECS)}
+
+<!-- 8 · Camera guide + contact -->
+<section class="page">
+  {head("Camera Selection Guide")}
+  <div class="body">
+    <h2 style="margin-top:2mm">Which camera is right for you?</h2>
+    <table class="grid-t">
+      <thead><tr><th></th><th>CD12MP-CS</th><th>CD20MP-C</th><th>HS1600</th></tr></thead>
+      <tbody>
+        <tr><th>Best for</th><td>Color analysis and spectral measurement</td><td>High-resolution inspection in a compact body</td><td>High-speed motion analysis</td></tr>
+        <tr><th>Resolution</th><td>12.3 MP</td><td>20 MP (5488 × 3672)</td><td>0.5 MP (816 × 624)</td></tr>
+        <tr><th>Sensor</th><td>12.3 MP color sensor</td><td>Sony IMX183, 1″, rolling shutter</td><td>Sony IMX426, 1/1.7″, global shutter</td></tr>
+        <tr><th>Frame rate</th><td>On request</td><td>~19–19.5 fps at full resolution</td><td>Up to 1,594.75 fps at full resolution</td></tr>
+        <tr><th>Output / interface</th><td>RAW12/10/8, COMP8; RGB, HSI, CCT, CIE xy</td><td>USB 3.0 (5 Gbps), bus powered</td><td>10GigE, GigE Vision / GenICam</td></tr>
+        <tr><th>Lens mount</th><td>C/CS, adjustable back focus</td><td>C-Mount (CS optional)</td><td>C-Mount</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:2.5mm">Need help choosing? Tell us what you need to inspect or measure and we will recommend a camera and lens.</p>
+    <h2>For a fast quote, tell us</h2>
+    <ul class="ticks cols2 small">
+      <li>The product and model you are interested in</li>
+      <li>The quantity you need</li>
+      <li>What you need to measure or inspect, and how fast</li>
+      <li>How it connects to your test or vision system</li>
+      <li>Your company and delivery country</li>
+      <li>Any datasheets or samples you would like</li>
+    </ul>
+  </div>
+  <div class="contact dark">
+    <div class="eyebrow mono" style="color:#9db3ff">Request a quote</div>
+    <h2>Let's talk about<br>your application.</h2>
+    <p style="color:#c9ccd6;font-size:10.5pt;max-width:140mm">Send us your requirements for pricing, datasheets or a recommendation. We reply within one business day.</p>
+    <div class="lines">
+      <div><span class="mono">Email</span><b>info@hksvision.com</b></div>
+      <div><span class="mono">Web</span><b>www.hksvision.com</b></div>
+      <div><span class="mono">Contact form</span><b>hksvision.com/contact</b></div>
+    </div>
+    <div class="legal"><span>© 2026 HKS Vision · Designed in Italy</span><span>Specifications are subject to change without notice.</span></div>
+  </div>
+</section>
+</body></html>
+'''
+    print_pdf(html, CATALOGUE)
+
+
+build_catalogue()
 
 
 # ── LED colour measurement guides ───────────────────────────────────────────
@@ -1429,7 +1815,7 @@ guide_page(
                     </ul>
 
                     <h2>The HKS Vision LED Color Analyzer</h2>
-                    <p>The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> is a multi-channel LED colour analyser with 4 to 20 fiber-optic channels (models HKS-4P to HKS-20P). It reports CIE 1931 xy (±0.01), CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for every LED, tests 20 channels in parallel in under 300 ms, and connects over USB-C or RS232. <a href="contact.html">Contact us</a> for a datasheet or a quotation.</p>''')
+                    <p>The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> is a multi-channel LED colour analyser available with 4, 6, 8, 12, 16 or 20 fiber-optic channels (models HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P and HKS-20P). It reports CIE 1931 xy (±0.01), CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for every LED, tests 20 channels in parallel in under 300 ms, and connects over USB-C or RS232. <a href="contact.html">Contact us</a> for a datasheet or a quotation.</p>''')
 
 
 guide_page(
@@ -1644,6 +2030,7 @@ SITEMAP = [
 ]
 entries = []
 SITEMAP.append((DATASHEET, "0.6", "monthly", []))
+SITEMAP.append(("catalogue/hks-vision-product-catalogue.pdf", "0.6", "monthly", []))
 for path, prio, freq, imgs in SITEMAP:
     img_xml = "".join(f"\n    <image:image><image:loc>{SITE}{i}</image:loc></image:image>" for i in imgs)
     entries.append(f"""  <url>

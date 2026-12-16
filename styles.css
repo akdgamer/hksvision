@@ -485,6 +485,7 @@ a { color: inherit; }
     margin: 0 auto;
 }
 .section-header { margin-bottom: 64px; }
+.section-header .header-download { margin-top: 28px; }
 .section-title {
     font-family: var(--font-display);
     font-size: clamp(36px, 4vw, 56px);
@@ -584,6 +585,26 @@ a { color: inherit; }
 }
 .visual-mark.tl { top: 16px; left: 16px; }
 .visual-mark.br { bottom: 16px; right: 16px; }
+/* LED analyser photo: which model is shown, and the channel options */
+.visual-shown {
+    position: absolute; z-index: 2; left: 14px; top: 14px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    background: #fff; color: #5b6070; border: 1px solid #d6dbe8; padding: 3px 8px;
+}
+.visual-channels {
+    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
+    display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 5px; padding: 9px 10px;
+    background: rgba(8, 8, 10, 0.86); color: #fff;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.visual-channels b { background: var(--accent); padding: 2px 7px; font-weight: 500; letter-spacing: 0.04em; }
+.visual-channels .vc-label { color: #9db3ff; margin-right: 4px; }
+.visual-channels span { white-space: nowrap; }
+@media (max-width: 480px) {
+    .visual-channels { font-size: 9px; gap: 4px; letter-spacing: 0.06em; }
+    .visual-channels b { padding: 2px 5px; }
+    .visual-channels .vc-label { display: none; }
+}
 .visual-leds {
     position: absolute;
     z-index: 2;

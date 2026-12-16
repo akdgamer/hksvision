@@ -22,6 +22,7 @@ hksvision/
 ├── high-speed-camera.html         (product detail)
 ├── 4-, 6-, 8-, 12-, 16-, 20-channel-led-analyser.html (one page per LED analyser model)
 ├── datasheets/hks-vision-led-analyser-datasheet.pdf (built by the generator with headless Chrome)
+├── catalogue/hks-vision-product-catalogue.pdf (customer catalogue, also built by the generator)
 ├── technology.html
 ├── guides.html                    (LED measurement guides hub)
 ├── what-is-an-led-color-analyzer.html, how-to-measure-led-color.html,
