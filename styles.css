@@ -529,6 +529,11 @@ a { color: inherit; }
     transition: transform 0.3s;
 }
 .product-card:hover::before { transform: scaleX(1); }
+/* Whole card is clickable: the title link is stretched over the card; buttons stay on top */
+.products-grid.is-linked .product-name a::after { content: ''; position: absolute; inset: 0; z-index: 3; }
+.products-grid.is-linked .product-name a:focus-visible { outline: none; }
+.products-grid.is-linked .product-card:focus-within { border-color: var(--accent); }
+.products-grid.is-linked .product-actions { position: relative; z-index: 4; }
 
 .product-number {
     font-family: var(--font-mono);

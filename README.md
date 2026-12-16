@@ -20,7 +20,7 @@ hksvision/
 ├── cd12mp-cs-camera.html          (product detail)
 ├── cd20mp-camera.html             (product detail)
 ├── high-speed-camera.html         (product detail)
-├── 4-, 8-, 12-, 16-, 20-channel-led-analyser.html (one page per LED analyser model)
+├── 4-, 6-, 8-, 12-, 16-, 20-channel-led-analyser.html (one page per LED analyser model)
 ├── datasheets/hks-vision-led-analyser-datasheet.pdf (built by the generator with headless Chrome)
 ├── technology.html
 ├── guides.html                    (LED measurement guides hub)

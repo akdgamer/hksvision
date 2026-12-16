@@ -36,6 +36,13 @@
     <image:image><image:loc>https://www.hksvision.com/images/hks-vision-led-analyser.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.hksvision.com/6-channel-led-analyser</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.hksvision.com/images/led-analyzer-product.jpeg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.hksvision.com/8-channel-led-analyser</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>

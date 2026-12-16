@@ -236,7 +236,7 @@ LED_SPECS_FULL = [("Channels", "4, 6, 8, 12, 16 or 20 (HKS-4P to HKS-20P)"),
                   ("Software", "Free debugging tool and reference code"), ("Size", "92 × 54 × 30 mm")]
 # LED analyser models: (model, channels). Every model shares the common specs; only the channel count differs.
 LED_MODELS = [("HKS-4P", 4), ("HKS-6P", 6), ("HKS-8P", 8), ("HKS-12P", 12), ("HKS-16P", 16), ("HKS-20P", 20)]
-MODEL_PAGE_CHANNELS = (4, 8, 12, 16, 20)   # models with their own page
+MODEL_PAGE_CHANNELS = (4, 6, 8, 12, 16, 20)   # models with their own page
 DATASHEET = "datasheets/hks-vision-led-analyser-datasheet.pdf"
 
 
@@ -459,7 +459,7 @@ products = head("LED Color Analyzers & Machine Vision Cameras | HKS Vision",
                 <div class="label">Product Line</div>
                 <h1 class="section-title">Instruments of<br>Precision</h1>
             </header>
-            <div class="products-grid">
+            <div class="products-grid is-linked">
                 <article class="product-card">
                     <div class="product-number">PRODUCT — 01</div>
                     {LED_VISUAL}
@@ -1039,6 +1039,11 @@ MODEL_COPY = {
          "Compact test fixtures where there is room for only a few fibers.",
          "R&amp;D and lab benches, comparing a few LEDs, drivers or light guides.",
          "Quality-control spot checks of single LEDs or small lamps."]),
+    6: ("A 6-channel LED analyser for small panels, modules and compact test fixtures.",
+        ["Small control panels and appliance displays with up to six indicator LEDs.",
+         "LED modules and small lamps with several LEDs.",
+         "Test fixtures that check all the status LEDs on one board in a single step.",
+         "R&amp;D and quality-control comparisons of up to six LEDs side by side."]),
     8: ("An 8-channel LED analyser for control panels, keypads and multi-LED modules.",
         ["Control panels, keypads and appliance user interfaces with several indicator LEDs.",
          "Front panels of network, telecom and industrial equipment.",
@@ -1621,6 +1626,7 @@ SITEMAP = [
                                          "images/cd20mp-camera.jpg", "images/high-speed-camera.jpg"]),
     ("led-color-analyzer.html", "0.9", "monthly", ["images/hks-vision-led-analyser.jpg"]),
     ("4-channel-led-analyser.html", "0.8", "monthly", ["images/hks-vision-led-analyser.jpg"]),
+    ("6-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
     ("8-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
     ("12-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
     ("16-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
