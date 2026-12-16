@@ -73,7 +73,7 @@ ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="cur
 FLAG = '<span class="italy-flag" aria-hidden="true"><span></span><span></span><span></span></span>'
 
 
-def head(title, desc, keywords, path, og_image="images/led-analyzer-product.jpeg", og_type="website",
+def head(title, desc, keywords, path, og_image="images/hks-vision-led-analyser.jpg", og_type="website",
          ld="", robots="index, follow"):
     url = page_url(path)
     canonical = f'\n    <!-- Canonical URL -->\n    <link rel="canonical" href="{url}">\n' if robots.startswith("index") else ""
@@ -237,7 +237,7 @@ CAM_DESC = ("Professional 12.3 Megapixel industrial camera with adjustable back 
             "compatibility. Engineered for high-precision color analysis and spectral measurement.")
 
 LED_VISUAL = '''<div class="product-visual">
-                        <img src="images/led-analyzer-product.jpeg" alt="HKS Vision LED Color Analyser with multi-channel fiber-optic probes" width="1280" height="882">
+                        <img src="images/hks-vision-led-analyser.jpg" alt="HKS Vision 4-channel LED analyser, model HKS-4P, with fiber-optic channel ports, RS232 terminal block and USB-C" width="1400" height="1050">
                         <div class="visual-leds" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                     </div>'''
 HS_SPECS_SHORT = [("Sensor", "Sony IMX426 global shutter CMOS"), ("Resolution", "0.5 MP color (816 × 624)"),
@@ -899,7 +899,7 @@ write("led-color-analyzer.html", detail_page(
     ("LED Color Analyzer & LED Colour Analyser | HKS Vision",
      "HKS Vision LED colour analyser: tests up to 20 LEDs in parallel through fiber optics, reporting CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.",
      "LED color analyzer, LED colour analyser, LED analyser, LED analyzer, LED color analyser, LED tester, LED color tester, multi-channel LED analyzer, fiber optic LED analyzer, LED HSI, dominant wavelength, HKS Vision",
-     "led-color-analyzer.html", "images/led-analyzer-product.jpeg"),
+     "led-color-analyzer.html", "images/hks-vision-led-analyser.jpg"),
     "01", "LED Color Analyzer", "HKS-LCA SERIES", LED_DESC, LED_VISUAL.replace("\n                    ", "\n                "), LED_SPECS_FULL,
     "Features",
     [(ICON_CHIP, "Up to 20 Channels", "Models with 2, 3, 4, 6, 8, 12, 16 or 20 fiber-optic channels, with good consistency between channels."),
@@ -993,7 +993,7 @@ def guide_page(slug, title, mdesc, keywords, h1, intro, body):
     article = {
         "@type": "TechArticle", "@id": url + "#article", "headline": plain(h1), "description": mdesc,
         "url": url, "mainEntityOfPage": url, "inLanguage": "en",
-        "image": SITE + "images/led-analyzer-product.jpeg",
+        "image": SITE + "images/hks-vision-led-analyser.jpg",
         "datePublished": GUIDE_PUBLISHED, "dateModified": LASTMOD,
         "author": {"@type": "Organization", "@id": ORG_ID, "name": "HKS Vision", "url": SITE},
         "publisher": {"@type": "Organization", "@id": ORG_ID, "name": "HKS Vision", "url": SITE,
@@ -1023,7 +1023,7 @@ def guide_page(slug, title, mdesc, keywords, h1, intro, body):
 
                 <aside class="guide-aside" aria-label="Related">
                     <div class="aside-card">
-                        <img src="images/led-analyzer-product.jpeg" alt="HKS Vision LED Color Analyser with multi-channel fiber-optic probes" width="1280" height="882" loading="lazy" decoding="async">
+                        <img src="images/hks-vision-led-analyser.jpg" alt="HKS Vision 4-channel LED analyser, model HKS-4P" width="1400" height="1050" loading="lazy" decoding="async">
                         <div class="aside-title">HKS Vision LED Color Analyzer</div>
                         <p class="aside-text">Multi-channel LED colour analyser: up to 20 fiber-optic channels, CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.</p>
                         <a class="btn-primary" href="led-color-analyzer.html">View Product {ARROW}</a>
@@ -1308,17 +1308,17 @@ write("404.html", head("Page Not Found | HKS Vision", "The page you were looking
 
 # ── Sitemap (with image entries) ────────────────────────────────────────────
 SITEMAP = [
-    ("", "1.0", "weekly", ["images/led-analyzer-product.jpeg", "images/cd12mp-cs-camera.jpg",
+    ("", "1.0", "weekly", ["images/hks-vision-led-analyser.jpg", "images/cd12mp-cs-camera.jpg",
                            "images/cd20mp-camera.jpg", "images/high-speed-camera.jpg"]),
-    ("products.html", "0.9", "weekly", ["images/led-analyzer-product.jpeg", "images/cd12mp-cs-camera.jpg",
+    ("products.html", "0.9", "weekly", ["images/hks-vision-led-analyser.jpg", "images/cd12mp-cs-camera.jpg",
                                          "images/cd20mp-camera.jpg", "images/high-speed-camera.jpg"]),
-    ("led-color-analyzer.html", "0.9", "monthly", ["images/led-analyzer-product.jpeg"]),
+    ("led-color-analyzer.html", "0.9", "monthly", ["images/hks-vision-led-analyser.jpg"]),
     ("cd12mp-cs-camera.html", "0.9", "monthly", ["images/cd12mp-cs-camera.jpg"]),
     ("cd20mp-camera.html", "0.9", "monthly", ["images/cd20mp-camera.jpg"]),
     ("high-speed-camera.html", "0.9", "monthly", ["images/high-speed-camera.jpg"]),
     ("technology.html", "0.7", "monthly", []),
     ("guides.html", "0.7", "monthly", []),
-    ("what-is-an-led-color-analyzer.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
+    ("what-is-an-led-color-analyzer.html", "0.8", "monthly", ["images/hks-vision-led-analyser.jpg"]),
     ("how-to-measure-led-color.html", "0.8", "monthly", []),
     ("led-color-metrics-explained.html", "0.8", "monthly", []),
     ("about.html", "0.6", "monthly", []),
