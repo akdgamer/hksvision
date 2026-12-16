@@ -1149,6 +1149,9 @@ a.footer-link:hover { color: var(--text); }
     background: var(--surface);
 }
 .prose td:first-child { color: var(--text); white-space: nowrap; }
+.prose tr.is-current td { background: rgba(24, 71, 212, 0.12); color: var(--text); }
+.prose a.btn-outline { color: var(--text); text-decoration: none; }
+.prose a.btn-outline:hover { color: var(--accent-light); }
 
 .guide-meta { margin-top: 24px; }
 .guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: start; }

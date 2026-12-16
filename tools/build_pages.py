@@ -9,6 +9,9 @@ Optional arguments: an output folder, then the folder holding styles.css and mai
 (both default to the repository root).
 """
 import hashlib
+import shutil
+import subprocess
+import tempfile
 import html as htmllib
 import json
 import re
@@ -215,14 +218,14 @@ def guide_cards(indent="                ", skip=None):
 
 
 # Product data. Spec values follow the existing site's published specs.
-LED_SPECS = [("Channels", "2 to 20 fiber-optic channels"), ("Outputs", "CIE xy, u′v′, dominant wavelength, CCT, RGB, HSI"),
+LED_SPECS = [("Channels", "4 to 20 fiber-optic channels"), ("Outputs", "CIE xy, u′v′, dominant wavelength, CCT, RGB, HSI"),
              ("Accuracy", "CIE xy ±0.01"), ("Wavelength", "380–760 nm"), ("Test Time", "20 channels in &lt; 300 ms"),
              ("Interface", "USB-C and RS232")]
 CAM_SPECS = [("Resolution", "12.3 Megapixel"), ("Mount", "C/CS-Mount"),
              ("Lens Focus", "Adjustable back focus (12.5–22.4 mm)"), ("Optical Range", "450–650 nm"),
              ("Output Formats", "RAW12/10/8, COMP8"), ("Data Outputs", "RGB, HSI, Wavelength, CCT, CIE xy")]
 
-LED_SPECS_FULL = [("Channels", "2, 3, 4, 6, 8, 12, 16 or 20"),
+LED_SPECS_FULL = [("Channels", "4, 6, 8, 12, 16 or 20 (HKS-4P to HKS-20P)"),
                   ("Fiber Optics", "1 mm flexible fiber, 1 m long; fits light guide probes"),
                   ("Wavelength", "380–760 nm"),
                   ("Outputs", "CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, CCT, RGB, hue, saturation, intensity"),
@@ -231,6 +234,36 @@ LED_SPECS_FULL = [("Channels", "2, 3, 4, 6, 8, 12, 16 or 20"),
                   ("Interface", "USB-C and RS232"), ("Power", "USB bus power or 8–24 V external"),
                   ("Calibration", "User calibration of xy, dominant wavelength and intensity"),
                   ("Software", "Free debugging tool and reference code"), ("Size", "92 × 54 × 30 mm")]
+# LED analyser models: (model, channels). Every model shares the common specs; only the channel count differs.
+LED_MODELS = [("HKS-4P", 4), ("HKS-6P", 6), ("HKS-8P", 8), ("HKS-12P", 12), ("HKS-16P", 16), ("HKS-20P", 20)]
+MODEL_PAGE_CHANNELS = (4, 8, 12, 16, 20)   # models with their own page
+DATASHEET = "datasheets/hks-vision-led-analyser-datasheet.pdf"
+
+
+def model_slug(n):
+    return f"{n}-channel-led-analyser.html"
+
+
+def models_table(current=None, indent="                    "):
+    rows = []
+    for model, n in LED_MODELS:
+        name = f'<a href="{model_slug(n)}">{model}</a>' if n in MODEL_PAGE_CHANNELS and n != current else model
+        mark = ' class="is-current"' if n == current else ""
+        best = {4: "Small boards, a few indicator LEDs", 6: "Small panels and modules",
+                8: "Control panels and keypads", 12: "HMI panels, LED bars, interior lighting",
+                16: "Dense boards, LED strips, panelised PCBs", 20: "Large arrays and high-volume lines"}[n]
+        rows.append(f'{indent}            <tr{mark}><td>{name}</td><td>{n}</td><td>{best}</td></tr>')
+    body = "\n".join(rows)
+    return f'''{indent}<div class="table-wrap">
+{indent}    <table>
+{indent}        <thead><tr><th scope="col">Model</th><th scope="col">Channels (LEDs per test)</th><th scope="col">Typical use</th></tr></thead>
+{indent}        <tbody>
+{body}
+{indent}        </tbody>
+{indent}    </table>
+{indent}</div>'''
+
+
 LED_DESC = ("A multi-channel LED analyser that tests the color and brightness of up to 20 LEDs at once through 1 mm "
             "fiber-optic probes, reporting CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C or RS232.")
 CAM_DESC = ("Professional 12.3 Megapixel industrial camera with adjustable back focus and versatile C/CS mount "
@@ -540,7 +573,7 @@ steps_html = "\n".join(f'''                <li class="tech-step">
                         {DIAGRAMS[i + 1]}
                     </div>
                 </li>''' for i, (n, t, d) in enumerate(STEPS))
-PERF = [("Channels", "2 – 20", "Measured in parallel"), ("Wavelength", "380–760 nm", "Visible LEDs"),
+PERF = [("Channels", "4 – 20", "Measured in parallel"), ("Wavelength", "380–760 nm", "Visible LEDs"),
         ("Color Accuracy", "xy ±0.01", "CIE 1931 xy / 1976 u′v′"), ("Test Time", "&lt; 300 ms", "All 20 channels"),
         ("Intensity", "&lt; 3%", "Repeatability"), ("Interface", "USB-C / RS232", "USB or 8–24 V power")]
 perf_html = "\n".join(f'''                    <div class="perf-cell">
@@ -821,6 +854,16 @@ LED_EXTRA = f'''            <section class="content-section" aria-labelledby="ov
                 </div>
             </section>
 
+            <section class="content-section" aria-labelledby="models-title">
+                <div class="label">Models</div>
+                <h2 class="content-heading" id="models-title">Six models, from 4 to 20 channels</h2>
+                <div class="prose">
+                    <p>Every model has the same housing, optics, accuracy and interfaces; they differ only in the number of fiber-optic channels, which is the number of LEDs you can test at once. Choose a model with at least as many channels as the LEDs you need to check in one test cycle.</p>
+{models_table()}
+                    <p><a class="btn-outline" href="/{DATASHEET}" download>Download the datasheet (PDF) {ARROW}</a></p>
+                </div>
+            </section>
+
             <section class="content-section" aria-labelledby="measures-title">
                 <div class="label">Measurements</div>
                 <h2 class="content-heading" id="measures-title">What the LED color analyzer measures</h2>
@@ -902,7 +945,7 @@ write("led-color-analyzer.html", detail_page(
      "led-color-analyzer.html", "images/hks-vision-led-analyser.jpg"),
     "01", "LED Color Analyzer", "HKS-LCA SERIES", LED_DESC, LED_VISUAL.replace("\n                    ", "\n                "), LED_SPECS_FULL,
     "Features",
-    [(ICON_CHIP, "Up to 20 Channels", "Models with 2, 3, 4, 6, 8, 12, 16 or 20 fiber-optic channels, with good consistency between channels."),
+    [(ICON_CHIP, "Up to 20 Channels", "Six models, HKS-4P to HKS-20P, with 4, 6, 8, 12, 16 or 20 fiber-optic channels and good consistency between channels."),
      (ICON_BOLT, "Parallel Testing", "Every channel is measured at once: 20 LEDs in under 300 ms, so LED tests add almost nothing to cycle time."),
      (ICON_NETWORK, "USB-C &amp; RS232", "Connects to any test system over USB-C or RS232, powered over USB or from an 8–24 V supply."),
      (ICON_SCREEN, "Calibration &amp; Tools", "User calibration of xy, dominant wavelength and intensity, plus a free debugging tool and reference code.")],
@@ -914,7 +957,7 @@ write("led-color-analyzer.html", detail_page(
         ("What does the HKS Vision LED Color Analyzer measure?",
          "For each LED: RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′, for LEDs from 380 to 760 nm."),
         ("How many LEDs can it test at once?",
-         "Models have 2, 3, 4, 6, 8, 12, 16 or 20 channels, one LED per channel. All channels are measured in parallel, and a 20-channel unit tests all 20 LEDs in under 300 ms."),
+         "There are six models, HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P and HKS-20P, with 4 to 20 channels, one LED per channel. All channels are measured in parallel, and a 20-channel unit tests all 20 LEDs in under 300 ms."),
         ("How accurate is it?",
          "CIE xy accuracy is ±0.01 and intensity repeatability is better than 3%. Intensity is a relative value from 0 to 99999 for comparing LEDs, not an absolute photometric unit. You can calibrate xy, dominant wavelength and intensity against your own reference LEDs."),
         ("How does it connect to a test system?",
@@ -982,6 +1025,270 @@ write("cd20mp-camera.html", detail_page(
         ("Which software and operating systems are supported?", "Windows, Linux (x86 and ARM), macOS and Android, with Halcon, VisionPro, LabVIEW and OpenCV, and SDKs for C/C++, C#, Python and Java."),
         ("Which lens mount does it use?", "C-mount, with CS-mount available as an option. The body is 29 × 29 × 32.7 mm and weighs about 75 g."),
     ]))
+
+
+# ── LED analyser model pages ────────────────────────────────────────────────
+LED_COMMON_SPECS = [row for row in LED_SPECS_FULL if row[0] != "Channels"]
+LED_OUTPUTS = "RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′"
+REAL_PHOTO = ("images/led-analyzer-product.jpeg", "HKS Vision multi-channel LED analyser with fiber-optic cables fitted", 1280, 882)
+RENDER_4P = ("images/hks-vision-led-analyser.jpg", "HKS Vision HKS-4P 4-channel LED analyser with fiber-optic channel ports, RS232 terminal block and USB-C", 1400, 1050)
+
+MODEL_COPY = {
+    4: ("A compact 4-channel LED analyser for small boards, single lamps and bench work.",
+        ["Indicator and status LEDs on small control boards and power supplies.",
+         "Compact test fixtures where there is room for only a few fibers.",
+         "R&amp;D and lab benches, comparing a few LEDs, drivers or light guides.",
+         "Quality-control spot checks of single LEDs or small lamps."]),
+    8: ("An 8-channel LED analyser for control panels, keypads and multi-LED modules.",
+        ["Control panels, keypads and appliance user interfaces with several indicator LEDs.",
+         "Front panels of network, telecom and industrial equipment.",
+         "LED modules with up to eight LEDs or color states to check.",
+         "Testing two 4-LED boards side by side in one fixture."]),
+    12: ("A 12-channel LED analyser for HMI panels, LED bars and interior lighting.",
+         ["HMI panels and backlit membrane keypads.",
+          "Automotive interior, switch and dashboard lighting.",
+          "LED bars and small luminaires with a dozen LEDs.",
+          "Boards that mix single-color and RGB indicator LEDs."]),
+    16: ("A 16-channel LED analyser for densely populated boards, LED strips and panelised PCBs.",
+         ["Densely populated boards with many indicator LEDs.",
+          "LED strips and linear modules, sampled along their length.",
+          "Panelised PCBs, testing several boards in one fixture.",
+          "Backlit keyboards and large control panels."]),
+    20: ("The 20-channel flagship: 20 LEDs tested in parallel in under 300 ms.",
+         ["Large LED arrays and boards with up to 20 LEDs.",
+          "Panelised PCBs on high-volume production lines, where cycle time matters most.",
+          "LED luminaire and module quality control.",
+          "Automated test fixtures that check every LED in a single step."]),
+}
+
+
+def model_page(model, n):
+    slug = model_slug(n)
+    url = page_url(slug)
+    name = f"{n}-Channel LED Analyser"
+    tagline, uses = MODEL_COPY[n]
+    img, alt, w, h = RENDER_4P if n == 4 else REAL_PHOTO
+    spec_rows = [("Model", model), ("Channels", f"{n} fiber-optic channels, measured in parallel")] + LED_COMMON_SPECS
+    others = [(m, c) for m, c in LED_MODELS if c != n]
+    bigger = next((m for m, c in LED_MODELS if c > n), None)
+    faqs = [
+        (f"How many LEDs can the {model} test at once?",
+         f"Up to {n}, one LED per fiber-optic channel. All {n} channels are measured in parallel"
+         + (", in under 300 ms." if n == 20 else ", so adding LEDs doesn't add test steps.")),
+        (f"What does the {model} measure?",
+         f"For each LED: {LED_OUTPUTS}, for LEDs from 380 to 760 nm. CIE xy accuracy is ±0.01 and intensity repeatability is better than 3%."),
+        (f"How does the {model} connect to a test system?",
+         "Over USB-C or RS232. It can be powered over USB or from an 8–24 V supply, and comes with a free debugging tool and reference code."),
+        (f"How is the {model} different from the other HKS Vision LED analysers?",
+         "Only in the number of channels. All six models, HKS-4P to HKS-20P, share the same 92 × 54 × 30 mm housing, 380–760 nm range, CIE xy ±0.01 accuracy and USB-C and RS232 interfaces."),
+    ]
+    product = {
+        "@type": "Product", "@id": url + "#product", "name": f"HKS Vision {model} {name}", "url": url,
+        "brand": {"@type": "Brand", "name": "HKS Vision"}, "model": model, "sku": model, "mpn": model,
+        "category": "LED color measurement instrument", "image": SITE + img,
+        "description": f"{n}-channel LED analyser (LED colour analyser) that tests {n} LEDs in parallel through 1 mm fiber optics, "
+                       f"reporting {plain(LED_OUTPUTS)} over USB-C or RS232.",
+        "alternateName": [f"{n}-Channel LED Colour Analyser", f"{n} Channel LED Analyzer"],
+        "isRelatedTo": {"@id": page_url("led-color-analyzer.html") + "#product"},
+        "additionalProperty": [{"@type": "PropertyValue", "name": plain(k), "value": plain(v)} for k, v in spec_rows],
+    }
+    faq_ld = {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faqs]}
+    ld = jsonld(product, faq_ld, breadcrumb(("Home", ""), ("Products", "products.html"),
+                                           ("LED Color Analyzer", "led-color-analyzer.html"), (name, slug)))
+    uses_html = "\n".join(f"                        <li>{u}</li>" for u in uses)
+    return head(f"{name} {model} | HKS Vision",
+                f"HKS Vision {model}: {n}-channel LED analyser testing {n} LEDs in parallel via fiber optics. "
+                f"CIE xy, u′v′, dominant wavelength, CCT, RGB and HSI over USB-C/RS232.",
+                f"{n} channel LED analyser, {n} channel LED analyzer, {n}-channel LED colour analyser, {model}, HKS Vision {model}, "
+                "multi-channel LED analyser, fiber optic LED tester, LED colour analyser",
+                slug, img, og_type="product", ld=ld) + nav("Products") + f'''
+    <main class="page">
+        <div class="section">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Products</a><span aria-hidden="true">/</span><a href="led-color-analyzer.html">LED Color Analyzer</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span>
+            </nav>
+
+            <article class="product-detail">
+                <div class="product-visual">
+                    <img src="{img}" alt="{alt}" width="{w}" height="{h}">
+                    <div class="visual-leds" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div>
+                    <div class="product-number">LED ANALYSER — {n} CHANNELS</div>
+                    <h1 class="product-name">{name}</h1>
+                    <div class="product-model">{model}</div>
+                    <p class="product-desc">{tagline} The {model} measures {n} LEDs at once through flexible 1 mm fiber-optic probes and reports {LED_OUTPUTS} for each one, over USB-C or RS232.</p>
+{specs(spec_rows)}
+                    <div class="product-actions">
+                        <a class="btn-primary" href="contact.html">Request a Quote {ARROW}</a>
+                        <a class="btn-outline" href="/{DATASHEET}" download>Datasheet (PDF)</a>
+                    </div>
+                </div>
+            </article>
+
+            <section class="content-section" aria-labelledby="uses-title">
+                <div class="label">Applications</div>
+                <h2 class="content-heading" id="uses-title">What the {model} is used for</h2>
+                <div class="prose">
+                    <ul>
+{uses_html}
+                    </ul>
+                    <p>Like every HKS Vision LED analyser, it supports user calibration of xy, dominant wavelength and intensity against your own reference LEDs. For tips on fiber positioning and repeatable readings, see the <a href="led-color-analyzer.html">LED Color Analyzer overview</a> and <a href="how-to-measure-led-color.html">how to measure LED color</a>.</p>
+                </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="choose-title">
+                <div class="label">Choosing a Model</div>
+                <h2 class="content-heading" id="choose-title">Is {n} channels the right size?</h2>
+                <div class="prose">
+                    <p>Each channel takes one fiber and measures one LED, so choose a model with at least as many channels as the LEDs you need to check in one test cycle. The {model} checks up to {n} LEDs per cycle{f"; if you need more, the {bigger} adds channels without changing anything else" if bigger else ", the most of any HKS Vision model"}.</p>
+{models_table(current=n)}
+                </div>
+            </section>
+
+{faq_html(faqs)}        </div>
+
+{CTA_BAND}    </main>
+
+''' + FOOTER
+
+
+for _model, _n in LED_MODELS:
+    if _n in MODEL_PAGE_CHANNELS:
+        write(model_slug(_n), model_page(_model, _n))
+
+
+# ── PDF datasheet (printed by headless Chrome; skipped if Chrome isn't installed) ──
+def build_datasheet():
+    chrome = next((c for c in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                               shutil.which("google-chrome") or "", shutil.which("chromium") or ""]
+                   if c and Path(c).exists()), None)
+    if not chrome:
+        print(f"skipped {DATASHEET}: Google Chrome not found")
+        return
+    img = (REPO / "images/hks-vision-led-analyser.jpg").resolve().as_uri()
+    logo = (REPO / "images/hks-vision-logo.png").resolve().as_uri()
+    spec_rows = "\n".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in
+                          [("Models", "HKS-4P, HKS-6P, HKS-8P, HKS-12P, HKS-16P, HKS-20P"),
+                           ("Channels", "4, 6, 8, 12, 16 or 20, measured in parallel")] + LED_COMMON_SPECS)
+    model_rows = "\n".join(f"<tr><td>{m}</td><td>{c} channels</td><td>{c} LEDs</td></tr>" for m, c in LED_MODELS)
+    html = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>HKS Vision LED Analyser Datasheet: HKS-4P to HKS-20P</title>
+<style>
+@page {{ size: A4; margin: 0; }}
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+body {{ font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1a1a1a; font-size: 9.5pt; line-height: 1.5; }}
+.page {{ width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; }}
+.page:last-child {{ page-break-after: auto; }}
+.band {{ background: #080808; color: #fff; padding: 9mm 16mm 7mm; display: flex; align-items: center; justify-content: space-between; }}
+.band img {{ height: 15mm; filter: brightness(0) invert(1); }}
+.band .doc {{ text-align: right; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: #9db3ff; }}
+.band .doc b {{ display: block; color: #fff; font-size: 10pt; letter-spacing: .08em; margin-top: 1mm; }}
+.body {{ padding: 7mm 16mm 0; }}
+.eyebrow {{ font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: #1847D4; font-weight: 600; }}
+h1 {{ font-size: 27pt; line-height: 1.05; letter-spacing: -.02em; margin: 2mm 0 1.5mm; }}
+.models {{ font-size: 10.5pt; color: #555; letter-spacing: .02em; }}
+.hero {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 8mm; margin-top: 7mm; align-items: start; }}
+.hero img {{ width: 100%; display: block; border-radius: 1.5mm; }}
+.lead {{ font-size: 10.5pt; line-height: 1.55; }}
+.stats {{ display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-top: 5mm; }}
+.stat {{ border: 0.3mm solid #dde3f5; background: #f5f7fd; padding: 3mm 3.5mm; border-radius: 1mm; }}
+.stat b {{ display: block; font-size: 15pt; color: #1847D4; letter-spacing: -.01em; }}
+.stat span {{ font-size: 7.5pt; color: #555; text-transform: uppercase; letter-spacing: .08em; }}
+h2 {{ font-size: 12pt; margin: 6.5mm 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 0.5mm solid #1847D4; letter-spacing: -.01em; }}
+ul.features {{ columns: 2; column-gap: 8mm; list-style: none; }}
+ul.features li {{ break-inside: avoid; padding: 0 0 2.2mm 4.5mm; position: relative; }}
+ul.features li::before {{ content: ""; position: absolute; left: 0; top: 1.9mm; width: 2mm; height: 2mm; background: #1847D4; }}
+table {{ width: 100%; border-collapse: collapse; }}
+th, td {{ text-align: left; vertical-align: top; padding: 1.1mm 2.5mm; border-bottom: 0.25mm solid #e2e2e2; }}
+.specs th {{ width: 38%; font-weight: 600; color: #333; background: #f7f7f7; }}
+.models-t thead th {{ background: #080808; color: #fff; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }}
+.two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }}
+.small {{ font-size: 8.8pt; color: #333; }}
+.small p + p, .small ul {{ margin-top: 1.4mm; }}
+.small ul {{ padding-left: 4mm; }}
+.foot {{ position: absolute; left: 0; right: 0; bottom: 0; padding: 5mm 16mm; background: #f2f4fa; display: flex; justify-content: space-between; font-size: 8pt; color: #444; }}
+.foot b {{ color: #1847D4; }}
+</style></head>
+<body>
+<section class="page">
+  <div class="band"><img src="{logo}" alt="HKS Vision"><div class="doc">Product Datasheet<b>LED Analyser Series</b></div></div>
+  <div class="body">
+    <div class="eyebrow">Multi-channel LED colour &amp; intensity analyser</div>
+    <h1>HKS Vision LED Analyser</h1>
+    <div class="models">HKS-4P · HKS-6P · HKS-8P · HKS-12P · HKS-16P · HKS-20P</div>
+    <div class="hero">
+      <img src="{img}" alt="HKS Vision HKS-4P LED analyser">
+      <div>
+        <p class="lead">The HKS Vision LED Analyser tests the color and brightness of LEDs during production testing. Flexible 1 mm fiber-optic probes guide light from up to 20 LEDs to the analyser, which measures every channel in parallel and reports RGB, hue, saturation and intensity (HSI), dominant wavelength, CCT, CIE 1931 xy and CIE 1976 u′v′ over USB-C or RS232.</p>
+        <div class="stats">
+          <div class="stat"><b>4 – 20</b><span>Channels</span></div>
+          <div class="stat"><b>&lt; 300 ms</b><span>20 channels, parallel</span></div>
+          <div class="stat"><b>xy ±0.01</b><span>Color accuracy</span></div>
+          <div class="stat"><b>380–760 nm</b><span>Wavelength range</span></div>
+        </div>
+      </div>
+    </div>
+    <h2>Features</h2>
+    <ul class="features">
+      <li>USB-C and RS232 interfaces for any test system</li>
+      <li>Measures LEDs from 380 to 760 nm</li>
+      <li>Wide brightness range: LEDs from 0 to 600 lm</li>
+      <li>Good consistency between channels</li>
+      <li>Outputs CIE 1931 xy, CIE 1976 u′v′, dominant wavelength, RGB, saturation and intensity</li>
+      <li>Correlated color temperature (CCT) output</li>
+      <li>Parallel testing: all 20 channels in under 300 ms</li>
+      <li>USB bus power or 8–24 V external supply</li>
+      <li>User calibration of xy, dominant wavelength and intensity</li>
+      <li>Free debugging tool and reference code</li>
+      <li>Fits a range of light guide probes (not included)</li>
+      <li>Compact 92 × 54 × 30 mm housing</li>
+    </ul>
+  </div>
+  <div class="foot"><span><b>HKS Vision</b> · Designed in Italy</span><span>info@hksvision.com · www.hksvision.com/led-color-analyzer</span></div>
+</section>
+<section class="page">
+  <div class="band"><img src="{logo}" alt="HKS Vision"><div class="doc">Product Datasheet<b>LED Analyser Series</b></div></div>
+  <div class="body">
+    <h2 style="margin-top:0">Specifications</h2>
+    <table class="specs">{spec_rows}</table>
+    <div class="two">
+      <div>
+        <h2>Models</h2>
+        <table class="models-t"><thead><tr><th>Model</th><th>Channels</th><th>LEDs per test</th></tr></thead><tbody>{model_rows}</tbody></table>
+        <p class="small" style="margin-top:2.5mm">All models share the specifications above; only the number of channels differs.</p>
+      </div>
+      <div class="small">
+        <h2>Outputs</h2>
+        <p><b>CIE 1931 xy / CIE 1976 u′v′:</b> the LED's color point, for color limits and binning.</p>
+        <p><b>Dominant wavelength:</b> the hue of colored LEDs, in nanometres.</p>
+        <p><b>CCT:</b> how warm or cool a white LED looks, in kelvin.</p>
+        <p><b>Hue and saturation:</b> position on a 360° color wheel (red near 0°, green near 120°, blue near 240°) and color purity, from 0% (white) to about 95–100% (solid color).</p>
+        <p><b>Intensity:</b> relative brightness from 0 to 99999 for comparing LEDs; not an absolute photometric unit.</p>
+      </div>
+    </div>
+    <h2>For repeatable readings</h2>
+    <div class="small"><p>Keep the following the same from one test to the next: fiber position relative to the LED and offset from its optical center; the gap between the fiber or light guide and the LED; the fiber end, cut square at 90° and clean; whether the LED is steady or flashing; light from neighbouring LEDs and the room; and the light guide probe in use.</p></div>
+  </div>
+  <div class="foot"><span><b>HKS Vision</b> · Rev. December 2026 · Specifications subject to change</span><span>info@hksvision.com · www.hksvision.com</span></div>
+</section>
+</body></html>
+'''
+    out = OUT / DATASHEET
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "datasheet.html"
+        src.write_text(html, encoding="utf-8")
+        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--user-data-dir={tmp}/profile", "--allow-file-access-from-files",
+                        "--virtual-time-budget=5000", f"--print-to-pdf={out}", src.as_uri()],
+                       check=True, capture_output=True, timeout=120)
+    print(f"wrote {DATASHEET}")
+
+
+build_datasheet()
 
 
 # ── LED colour measurement guides ───────────────────────────────────────────
@@ -1117,7 +1424,7 @@ guide_page(
                     </ul>
 
                     <h2>The HKS Vision LED Color Analyzer</h2>
-                    <p>The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> is a multi-channel LED colour analyser with 2 to 20 fiber-optic channels. It reports CIE 1931 xy (±0.01), CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for every LED, tests 20 channels in parallel in under 300 ms, and connects over USB-C or RS232. <a href="contact.html">Contact us</a> for a datasheet or a quotation.</p>''')
+                    <p>The <a href="led-color-analyzer.html">HKS Vision LED Color Analyzer</a> is a multi-channel LED colour analyser with 4 to 20 fiber-optic channels (models HKS-4P to HKS-20P). It reports CIE 1931 xy (±0.01), CIE 1976 u′v′, dominant wavelength, CCT, RGB and HSI for every LED, tests 20 channels in parallel in under 300 ms, and connects over USB-C or RS232. <a href="contact.html">Contact us</a> for a datasheet or a quotation.</p>''')
 
 
 guide_page(
@@ -1313,6 +1620,11 @@ SITEMAP = [
     ("products.html", "0.9", "weekly", ["images/hks-vision-led-analyser.jpg", "images/cd12mp-cs-camera.jpg",
                                          "images/cd20mp-camera.jpg", "images/high-speed-camera.jpg"]),
     ("led-color-analyzer.html", "0.9", "monthly", ["images/hks-vision-led-analyser.jpg"]),
+    ("4-channel-led-analyser.html", "0.8", "monthly", ["images/hks-vision-led-analyser.jpg"]),
+    ("8-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
+    ("12-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
+    ("16-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
+    ("20-channel-led-analyser.html", "0.8", "monthly", ["images/led-analyzer-product.jpeg"]),
     ("cd12mp-cs-camera.html", "0.9", "monthly", ["images/cd12mp-cs-camera.jpg"]),
     ("cd20mp-camera.html", "0.9", "monthly", ["images/cd20mp-camera.jpg"]),
     ("high-speed-camera.html", "0.9", "monthly", ["images/high-speed-camera.jpg"]),
@@ -1325,6 +1637,7 @@ SITEMAP = [
     ("contact.html", "0.6", "yearly", []),
 ]
 entries = []
+SITEMAP.append((DATASHEET, "0.6", "monthly", []))
 for path, prio, freq, imgs in SITEMAP:
     img_xml = "".join(f"\n    <image:image><image:loc>{SITE}{i}</image:loc></image:image>" for i in imgs)
     entries.append(f"""  <url>
