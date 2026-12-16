@@ -339,7 +339,7 @@ home = head("HKS Vision | LED Color Analyzers & Industrial Cameras",
             <dl class="hero-stats">
                 <div class="hero-stat"><dt class="hero-stat-num">20MP</dt><dd class="hero-stat-label">Resolution</dd></div>
                 <div class="hero-stat"><dt class="hero-stat-num">1,600</dt><dd class="hero-stat-label">fps High-Speed</dd></div>
-                <div class="hero-stat"><dt class="hero-stat-num">±0.1</dt><dd class="hero-stat-label">ΔE Precision</dd></div>
+                <div class="hero-stat"><dt class="hero-stat-num">20</dt><dd class="hero-stat-label">LED Channels</dd></div>
                 <div class="hero-stat"><dt class="hero-stat-num">10GigE</dt><dd class="hero-stat-label">Connectivity</dd></div>
             </dl>
 
@@ -355,7 +355,7 @@ home = head("HKS Vision | LED Color Analyzers & Industrial Cameras",
                     <div>
                         <span class="label">01</span>
                         <span class="product-strip-name">LED Color Analyzer</span>
-                        <span class="product-strip-tag">Spectral Measurement</span>
+                        <span class="product-strip-tag">Color &amp; Brightness Testing</span>
                     </div>
                     <span class="strip-arrow">{ARROW}</span>
                 </a>
@@ -396,7 +396,7 @@ home = head("HKS Vision | LED Color Analyzers & Industrial Cameras",
             </div>
             <div class="feature-tiles">
                 <div class="feature-tile"><div class="feature-tile-title">Italian<br>Engineering</div><div class="feature-tile-desc">Designed in Italy</div></div>
-                <div class="feature-tile"><div class="feature-tile-title">Precision<br>Optics</div><div class="feature-tile-desc">Sub-nanometer accuracy</div></div>
+                <div class="feature-tile"><div class="feature-tile-title">Precision<br>Optics</div><div class="feature-tile-desc">CIE xy ±0.01 accuracy</div></div>
                 <div class="feature-tile"><div class="feature-tile-title">Industrial<br>Grade</div><div class="feature-tile-desc">IP65 certified</div></div>
                 <div class="feature-tile"><div class="feature-tile-title">Global<br>Standards</div><div class="feature-tile-desc">ISO 9001 compliant</div></div>
             </div>
@@ -488,14 +488,14 @@ write("products.html", products)
 
 # ── Technology ──────────────────────────────────────────────────────────────
 DIAGRAMS = {
-    1: '''<svg width="120" height="80" viewBox="0 0 120 80" fill="none" role="img" aria-label="Spectrum bands">
+    1: '''<svg width="120" height="80" viewBox="0 0 120 80" fill="none" role="img" aria-label="Visible wavelength bands">
                             <rect x="0" y="20" width="16" height="40" fill="hsl(200,80%,40%)" opacity="0.8"/>
                             <rect x="22" y="20" width="16" height="40" fill="hsl(220,80%,48%)" opacity="0.8"/>
                             <rect x="44" y="20" width="16" height="40" fill="hsl(240,80%,56%)" opacity="0.8"/>
                             <rect x="66" y="20" width="16" height="40" fill="hsl(260,80%,64%)" opacity="0.8"/>
                             <rect x="88" y="20" width="16" height="40" fill="hsl(280,80%,72%)" opacity="0.8"/>
                             <line x1="0" y1="60" x2="110" y2="60" stroke="#444" stroke-width="1"/>
-                            <text x="55" y="76" fill="#888" font-size="8" text-anchor="middle" font-family="monospace">SPECTRUM</text>
+                            <text x="55" y="76" fill="#888" font-size="8" text-anchor="middle" font-family="monospace">380–760 NM</text>
                         </svg>''',
     2: '''<svg width="120" height="80" viewBox="0 0 120 80" fill="none" aria-hidden="true">
                             <circle cx="60" cy="40" r="30" stroke="var(--accent)" stroke-width="1" opacity="0.4"/>
@@ -513,7 +513,7 @@ DIAGRAMS = {
                         </svg>''',
     4: '''<svg width="120" height="80" viewBox="0 0 120 80" fill="none" aria-hidden="true">
                             <rect x="30" y="20" width="60" height="40" rx="2" stroke="#444" stroke-width="1"/>
-                            <text x="60" y="44" fill="var(--accent-light)" font-size="10" text-anchor="middle" font-family="monospace">ΔE ±0.1</text>
+                            <text x="60" y="44" fill="var(--accent-light)" font-size="10" text-anchor="middle" font-family="monospace">xy ±0.01</text>
                             <rect x="10" y="30" width="16" height="20" fill="#1847D4" opacity="0.8"/>
                             <rect x="94" y="30" width="16" height="20" fill="#1847D4" opacity="0.6"/>
                             <line x1="26" y1="40" x2="30" y2="40" stroke="#444" stroke-width="1" stroke-dasharray="2,2"/>
@@ -521,14 +521,14 @@ DIAGRAMS = {
                         </svg>''',
 }
 STEPS = [
-    ("01", "Light Capture &amp; Spectral Decomposition",
-     "LED light enters the instrument through precision optics and is decomposed into its spectral components across the 380–780nm wavelength range using a diffraction grating array."),
-    ("02", "Photodetector Array Measurement",
-     "A high-sensitivity photodetector array simultaneously captures intensity values at each wavelength band, with sub-millisecond integration times enabling real-time measurement."),
-    ("03", "Spectral Processing &amp; CIE Calculation",
-     "Raw spectral data is processed through temperature-compensated algorithms to compute CIE 1931 XYZ tristimulus values, chromaticity coordinates (u&#39;v&#39;), CCT, CRI, and Rf/Rg."),
-    ("04", "Output &amp; Reporting",
-     "Calibrated results are output via USB in real time. The HKS Analyzer Suite provides live dashboards, pass/fail comparators, and exportable reports."),
+    ("01", "Light Capture Through Fiber Optics",
+     "Flexible 1 mm fiber-optic cables, or light guide probes, sit over each LED and carry its light to the analyzer: up to 20 channels, one per LED, for LEDs from 380 to 760 nm."),
+    ("02", "Parallel Multi-Channel Measurement",
+     "Every channel is measured at the same time, capturing the red, green and blue content and the intensity of each LED's light. A 20-channel analyzer completes a full test in under 300 ms."),
+    ("03", "Color Calculation",
+     "The readings are converted into CIE 1931 xy (±0.01) and CIE 1976 u′v′ chromaticity, dominant wavelength, correlated color temperature (CCT), and hue, saturation and intensity (HSI). Users can calibrate xy, dominant wavelength and intensity against their own reference LEDs."),
+    ("04", "Output to Your Test System",
+     "Results for every channel are read over USB-C or RS232. A free debugging tool and reference code make it simple to build the analyzer into automated test fixtures."),
 ]
 steps_html = "\n".join(f'''                <li class="tech-step">
                     <div class="tech-step-num" aria-hidden="true">{n}</div>
@@ -540,9 +540,9 @@ steps_html = "\n".join(f'''                <li class="tech-step">
                         {DIAGRAMS[i + 1]}
                     </div>
                 </li>''' for i, (n, t, d) in enumerate(STEPS))
-PERF = [("Spectral Range", "380–780 nm", "±0.5 nm repeatability"), ("Color Accuracy", "±0.1 ΔE*", "CIE 1931 / 1976"),
-        ("Response Time", "&lt; 1 s", "Real-time capable"), ("Temperature", "15°C – 35°C", "Compensated"),
-        ("Interface", "USB", "Real-time output"), ("Software", "Windows 10/11", "SDK available")]
+PERF = [("Channels", "2 – 20", "Measured in parallel"), ("Wavelength", "380–760 nm", "Visible LEDs"),
+        ("Color Accuracy", "xy ±0.01", "CIE 1931 xy / 1976 u′v′"), ("Test Time", "&lt; 300 ms", "All 20 channels"),
+        ("Intensity", "&lt; 3%", "Repeatability"), ("Interface", "USB-C / RS232", "USB or 8–24 V power")]
 perf_html = "\n".join(f'''                    <div class="perf-cell">
                         <div class="spec-key">{k}</div>
                         <div class="perf-value">{v}</div>
@@ -550,15 +550,15 @@ perf_html = "\n".join(f'''                    <div class="perf-cell">
                     </div>''' for k, v, s in PERF)
 
 technology = head("How LED Color Measurement Works | HKS Vision Technology",
-                  "The science of seeing color: how HKS Vision instruments combine precision optics, spectral analysis and intelligent software for industrial color measurement.",
-                  "spectral analysis, CIE 1931, chromaticity, CCT, CRI, LED color measurement, HKS Vision technology",
+                  "How the HKS Vision LED Color Analyzer works: fiber-optic probes, parallel multi-channel measurement, and CIE xy, u′v′, CCT, dominant wavelength and HSI over USB-C or RS232.",
+                  "how an LED analyzer works, LED colour analyser, fiber optic LED testing, multi-channel LED measurement, CIE 1931, chromaticity, CCT, dominant wavelength, HSI, HKS Vision technology",
                   "technology.html", ld=jsonld(breadcrumb(("Home", ""), ("Technology", "technology.html")))) + nav("Technology") + f'''
     <main class="page">
         <div class="section">
             <header class="section-header">
                 <div class="label">How It Works</div>
                 <h1 class="section-title">The Science of<br>Seeing Color</h1>
-                <p class="section-intro">HKS Vision instruments combine precision optics, spectral analysis, and intelligent software to deliver color measurement accuracy that industrial applications demand.</p>
+                <p class="section-intro">The HKS Vision LED Color Analyzer combines fiber optics, parallel multi-channel sensing and calibrated color processing to test every LED on a board in a fraction of a second.</p>
             </header>
 
             <ol class="tech-steps">
